@@ -51,7 +51,7 @@ export function HiringProcess() {
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="mt-4 text-4xl font-bold leading-tight text-foreground md:text-6xl">
-              Our <span className="accent-serif text-primary">hiring</span> process
+              Our <span className="accent-word text-primary">hiring</span> process
             </h2>
           </Reveal>
           <Reveal delay={0.16}>

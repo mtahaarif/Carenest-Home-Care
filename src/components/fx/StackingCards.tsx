@@ -22,13 +22,12 @@ function StackItem({
   isLast: boolean;
 }) {
   const targetScale = 1 - (total - 1 - index) * 0.045;
+  // Transform only: it is composited on the GPU, unlike a filter that repaints the card every frame.
   const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
-  const brightness = useTransform(progress, [index / total, 1], [1, 1 - (total - 1 - index) * 0.06]);
-  const filter = useTransform(brightness, (b) => `brightness(${b})`);
 
   return (
     <div className={cn("sticky", !isLast && "mb-[18vh]")} style={{ top: top + index * gap }}>
-      <m.div style={{ scale, filter, transformOrigin: "50% 0%" }} className="will-change-transform">
+      <m.div style={{ scale, transformOrigin: "50% 0%" }} className="will-change-transform">
         {children}
       </m.div>
     </div>

@@ -11,11 +11,9 @@ function SlidingCard({ index, total, progress, offset, enterFrom, children }: { 
   const end = index * segment;
   const x = useTransform(progress, index === 0 ? [0, 1] : [start, end], index === 0 ? [0, 0] : [enterFrom, index * offset]);
   const rotate = useTransform(progress, index === 0 ? [0, 1] : [start, end], index === 0 ? [0, 0] : [10, 0]);
-  const dim = useTransform(progress, [end, Math.min(1, end + segment)], [1, index === total - 1 ? 1 : 0.9]);
-  const filter = useTransform(dim, (d) => `brightness(${d})`);
 
   return (
-    <m.div style={{ x, rotate, filter, zIndex: index }} className="absolute left-0 top-0 h-full will-change-transform">
+    <m.div style={{ x, rotate, zIndex: index }} className="absolute left-0 top-0 h-full will-change-transform">
       {children}
     </m.div>
   );

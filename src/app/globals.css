@@ -9,11 +9,11 @@
 @custom-variant tall-screen (@media (min-height: 1000px));
 
 /* -------------------------------------------------------------------------- */
-/*  Design tokens — Carenest brand (teal + warm gold) on a warm-white canvas   */
+/*  Design tokens — Carenest brand (teal + warm gold) on a pure-white canvas   */
 /* -------------------------------------------------------------------------- */
 
 :root {
-  --background: 40 33% 98%;
+  --background: 0 0% 100%;
   --foreground: 190 40% 11%;
   --card: 0 0% 100%;
   --card-foreground: 190 40% 11%;
@@ -22,9 +22,9 @@
   --primary: 175 55% 33%;
   --primary-foreground: 0 0% 100%;
   --primary-light: 172 50% 45%;
-  --secondary: 168 38% 93%;
+  --secondary: 170 30% 96%;
   --secondary-foreground: 190 40% 14%;
-  --muted: 40 22% 94%;
+  --muted: 240 11% 96%;
   --muted-foreground: 190 12% 38%;
   --accent: 38 72% 52%;
   --accent-foreground: 190 40% 10%;
@@ -32,8 +32,12 @@
   --destructive-foreground: 0 0% 100%;
   --ink: 188 45% 8%;
   --ink-foreground: 40 30% 96%;
-  --border: 180 14% 88%;
-  --input: 180 14% 86%;
+  --border: 240 6% 90%;
+  --input: 240 6% 86%;
+  /* Footer: a light tint of the logo's teal */
+  --footer: 172 42% 94%;
+  /* Homepage ticker band: a brighter tint of the logo teal */
+  --ticker: 172 45% 76%;
   --ring: 175 55% 33%;
   --radius: 1rem;
 }
@@ -61,6 +65,8 @@
   --color-card-foreground: hsl(var(--card-foreground));
   --color-ink: hsl(var(--ink));
   --color-ink-foreground: hsl(var(--ink-foreground));
+  --color-footer: hsl(var(--footer));
+  --color-ticker: hsl(var(--ticker));
 
   --radius-sm: calc(var(--radius) - 8px);
   --radius-md: calc(var(--radius) - 4px);
@@ -69,9 +75,8 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 16px);
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-league-spartan), var(--font-manrope), ui-sans-serif, sans-serif;
 }
 
 @theme {
@@ -157,10 +162,16 @@
     font-family: var(--font-sans);
     overflow-x: clip;
   }
-  h1, h2, h3, h4, h5, h6 {
+  /* Headings use League Spartan: tight tracking on h1/h2, normal tracking from h3 down. */
+  h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
     text-wrap: balance;
+  }
+  h1, h2 {
+    letter-spacing: -0.025em;
+  }
+  h3 {
+    letter-spacing: 0;
   }
   ::selection {
     background: hsl(var(--accent) / 0.35);
@@ -176,17 +187,6 @@
   }
 }
 
-/* Lenis smooth scroll */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-.lenis [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
 
 /* -------------------------------------------------------------------------- */
 /*  Scroll reveal (<Reveal>, <RevealGroup>/<RevealItem>; runtime in            */
@@ -194,43 +194,68 @@ html.lenis body {
 /*  html[data-reveal-js], so content is never hidden without JavaScript.       */
 /* -------------------------------------------------------------------------- */
 
-[data-reveal] {
-  --reveal-distance: 28px;
-  --reveal-x: 0px;
-  --reveal-y: 0px;
-  --reveal-from: translate3d(var(--reveal-x), var(--reveal-y), 0);
-  --reveal-blur: blur(8px);
-}
-[data-reveal="up"] { --reveal-y: var(--reveal-distance); }
-[data-reveal="down"] { --reveal-y: calc(var(--reveal-distance) * -1); }
-[data-reveal="left"] { --reveal-x: var(--reveal-distance); }
-[data-reveal="right"] { --reveal-x: calc(var(--reveal-distance) * -1); }
-[data-reveal-distance="0"] { --reveal-distance: 0px; }
-[data-reveal-distance="40"] { --reveal-distance: 40px; }
-[data-reveal-distance="60"] { --reveal-distance: 60px; }
-[data-reveal-blur="off"] { --reveal-blur: blur(0px); }
-[data-reveal-item] {
-  --reveal-from: translate3d(0, 32px, 0) scale(0.97);
-  --reveal-blur: blur(6px);
-  --reveal-duration: 0.7s;
+/* Elements and whole page sections fade in with a soft 0.9s ease-in-out opacity transition. */
+@keyframes reveal-fade {
+  from { opacity: 0; }
 }
 
-@keyframes reveal-in {
-  from {
-    opacity: 0;
-    transform: var(--reveal-from);
-    filter: var(--reveal-blur);
+/* The runtime removes `data-revealed` once an element leaves the viewport, so it is hidden again
+   (off-screen, without a transition) and fades back in from whichever direction it re-enters.
+   `data-reveal-section` is set by the runtime on each top-level <section> of <main>. */
+[data-reveal-js] :is([data-reveal], [data-reveal-item], [data-reveal-section]):not([data-revealed]) {
+  opacity: 0;
+}
+/* `backwards` holds the start frame during the stagger delay; afterwards the element's own styles apply again. */
+[data-reveal-js] :is([data-reveal], [data-reveal-item], [data-reveal-section])[data-revealed] {
+  animation: reveal-fade var(--reveal-duration, 0.9s) ease-in-out backwards;
+}
+/* Sections already on screen when they are first seen (initial load, page change) appear without a fade. */
+[data-reveal-js] [data-reveal-section][data-reveal-instant] {
+  animation: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Scroll-driven effects: CSS scroll/view timelines run off the main thread.   */
+/*  Without support (or with reduced motion) elements simply stay static.       */
+/* -------------------------------------------------------------------------- */
+
+.scroll-progress {
+  display: none;
+}
+
+@keyframes banner-sink {
+  to { transform: translate3d(0, 22%, 0); }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+    /* Hero photo sinks slightly as the page scrolls past the banner. */
+    .banner-parallax {
+      animation: banner-sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
   }
 }
 
-[data-reveal-js] :is([data-reveal], [data-reveal-item]):not([data-revealed]) {
-  opacity: 0;
-  transform: var(--reveal-from);
-  filter: var(--reveal-blur);
+/*
+ * Element-relative scroll effects. `--p` (0 → 1 while the element crosses its scroll range) is written
+ * by the shared listener in components/fx/scroll-var.ts; it defaults to the finished state.
+ */
+.parallax-layer {
+  --t: calc(var(--p, 0.5) * 2 - 1);
+  transform: translate3d(0, calc(var(--t) * var(--parallax-amount, 12%)), 0) scale(var(--parallax-scale, 1));
 }
-/* `backwards` holds the start frame during the stagger delay; afterwards the element's own styles apply again. */
-[data-reveal-js] :is([data-reveal], [data-reveal-item])[data-revealed] {
-  animation: reveal-in var(--reveal-duration, 0.8s) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+.text-reveal-word {
+  --k: clamp(0, (var(--p, 1) - var(--s, 0)) / var(--w, 1), 1);
+  display: inline-block;
+  opacity: calc(0.14 + 0.86 * var(--k));
+  transform: translateY(calc(6px - 6px * var(--k)));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -264,12 +289,12 @@ html.lenis body {
   line-height: 1.04;
 }
 
-/* Italic serif accent used inside headings */
-@utility accent-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+/* Highlighted word inside a heading: same typeface and weight as the heading, set apart by colour only. */
+@utility accent-word {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
 }
 
 @utility eyebrow {
@@ -296,6 +321,30 @@ html.lenis body {
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid hsl(0 0% 100% / 0.12);
   box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08);
+}
+
+/* Primary call-to-action: a teal gradient that slides on hover. */
+@utility btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: #fff;
+  user-select: none;
+  background-image: linear-gradient(120deg, hsl(175 62% 24%), hsl(175 55% 33%) 55%, hsl(172 48% 44%));
+  background-size: 160% 100%;
+  background-position: 0 0;
+  box-shadow: 0 10px 30px -10px hsl(175 55% 28% / 0.6), inset 0 1px 0 hsl(0 0% 100% / 0.25);
+  transition: all 0.3s;
+
+  &:hover {
+    background-position: 100% 0;
+    box-shadow: 0 16px 40px -12px hsl(175 55% 33% / 0.6), inset 0 1px 0 hsl(0 0% 100% / 0.25);
+  }
 }
 
 @utility text-gradient {
@@ -351,11 +400,7 @@ html.lenis body {
   );
 }
 
-/* Subtle dotted grid background */
-@utility bg-dots {
-  background-image: radial-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
+/* Subtle dotted grid background (dark surfaces) */
 @utility bg-dots-light {
   background-image: radial-gradient(hsl(0 0% 100% / 0.09) 1px, transparent 1px);
   background-size: 22px 22px;

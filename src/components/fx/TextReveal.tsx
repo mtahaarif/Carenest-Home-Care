@@ -1,35 +1,29 @@
 "use client";
 
-import { useRef } from "react";
-import { m, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useRef, type CSSProperties } from "react";
+import { useScrollVar } from "@/components/fx/scroll-var";
 import { cn } from "@/lib/utils";
 
-function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.14, 1]);
-  const y = useTransform(progress, range, [6, 0]);
-  return (
-    <m.span style={{ opacity, y }} className="inline-block will-change-transform">
-      {children}&nbsp;
-    </m.span>
-  );
-}
-
-/** Scroll-linked word-by-word reveal. Words listed in `highlight` get the accent treatment. */
+/**
+ * Scroll-linked word-by-word reveal. Words listed in `highlight` get the accent treatment.
+ * The paragraph receives one `--p` variable; each word's opacity/offset is computed in CSS (`text-reveal-word`).
+ */
 export function TextReveal({ text, className, highlight = [] }: { text: string; className?: string; highlight?: string[] }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
+  // p = 0 when the top reaches 85% of the viewport, 1 when the bottom reaches 45%.
+  useScrollVar(ref, 0.85, 0.45);
   const words = text.split(" ");
+  const w = 1 / words.length;
 
   return (
     <p ref={ref} className={cn("flex flex-wrap", className)}>
       {words.map((word, i) => {
-        const start = i / words.length;
         const clean = word.replace(/[^\w']/g, "").toLowerCase();
         return (
-          <span key={i} className={highlight.includes(clean) ? "accent-serif text-primary" : undefined}>
-            <Word progress={scrollYProgress} range={[start, start + 1 / words.length]}>
-              {word}
-            </Word>
+          <span key={i} className={highlight.includes(clean) ? "accent-word text-primary" : undefined}>
+            <span className="text-reveal-word" style={{ "--s": (i * w).toFixed(4), "--w": w.toFixed(4) } as CSSProperties}>
+              {word}&nbsp;
+            </span>
           </span>
         );
       })}

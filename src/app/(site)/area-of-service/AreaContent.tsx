@@ -25,7 +25,7 @@ export function AreaContent() {
         title={[
           "Where",
           <>
-            <span className="accent-serif text-gradient pr-2">we serve</span>
+            <span className="accent-word text-gradient">we serve</span>
           </>,
         ]}
         description={
@@ -69,7 +69,7 @@ export function AreaContent() {
           {[...COUNTIES, ...COUNTIES].map((c, i) => (
             <span key={i} className="flex items-center gap-12 text-3xl font-bold tracking-tight md:text-5xl">
               {c.name}
-              <span className="accent-serif text-accent">&amp;</span>
+              <span className="accent-word text-accent">&amp;</span>
             </span>
           ))}
         </Marquee>
@@ -84,7 +84,7 @@ export function AreaContent() {
             eyebrow="Care near you"
             title={
               <>
-                Home care services across <span className="accent-serif text-primary">Chicagoland</span>
+                Home care services across <span className="accent-word text-primary">Chicagoland</span>
               </>
             }
             description="Families in Cook, Lake, and DuPage counties can choose the support that fits — on its own or combined into one personalized care plan."
@@ -117,7 +117,7 @@ export function AreaContent() {
         eyebrow="Service area FAQs"
         title={
           <>
-            Questions about <span className="accent-serif text-primary">coverage</span>
+            Questions about <span className="accent-word text-primary">coverage</span>
           </>
         }
         items={AREA_FAQS}
@@ -127,7 +127,7 @@ export function AreaContent() {
         eyebrow="Outside these counties?"
         title={
           <>
-            Not sure if we <span className="accent-serif text-accent">serve your area?</span>
+            Not sure if we <span className="accent-word text-accent">serve your area?</span>
           </>
         }
         description="Contact us today to discuss your care needs. We may be able to accommodate additional areas not listed above."

@@ -42,7 +42,7 @@ export function AboutContent() {
         title={[
           "A fresh approach",
           <>
-            to <span className="accent-serif text-gradient pr-2">home care</span>
+            to <span className="accent-word text-gradient">home care</span>
           </>,
         ]}
         description="A fresh approach to home care, built on the belief that families deserve personalized care that truly fits their needs."
@@ -75,7 +75,7 @@ export function AboutContent() {
               eyebrow="Our story"
               title={
                 <>
-                  Built on <span className="accent-serif text-primary">trust</span>
+                  Built on <span className="accent-word text-primary">trust</span>
                 </>
               }
             />
@@ -123,7 +123,7 @@ export function AboutContent() {
             eyebrow="What drives us"
             title={
               <>
-                Our core <span className="accent-serif text-primary">values</span>
+                Our core <span className="accent-word text-primary">values</span>
               </>
             }
           />
@@ -170,7 +170,7 @@ export function AboutContent() {
             eyebrow="The Carenest difference"
             title={
               <>
-                Why choose <span className="accent-serif text-primary">Carenest?</span>
+                Why choose <span className="accent-word text-primary">Carenest?</span>
               </>
             }
             description="Families across Cook, Lake, and DuPage counties choose Carenest for a flexible, transparent approach to in-home care — with one point of contact, always."
@@ -194,7 +194,7 @@ export function AboutContent() {
         eyebrow="Ready to get started?"
         title={
           <>
-            Let&apos;s build a care plan that <span className="accent-serif text-accent">fits</span>.
+            Let&apos;s build a care plan that <span className="accent-word text-accent">fits</span>.
           </>
         }
         description="Contact us today for a free consultation. We will work with you to create a care plan that fits your family's needs."

@@ -136,7 +136,7 @@ export function IllinoisMap({ active, onHover, className }: IllinoisMapProps) {
           );
         })}
 
-      <text x={lx} y={ly} textAnchor="middle" className="pointer-events-none select-none fill-[hsl(190_20%_45%)] font-serif text-[22px] italic">
+      <text x={lx} y={ly} textAnchor="middle" className="pointer-events-none select-none fill-[hsl(190_20%_45%)] text-[22px] font-semibold">
         Lake Michigan
       </text>
 

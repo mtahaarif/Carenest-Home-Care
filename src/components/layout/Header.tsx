@@ -1,244 +1,262 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Img as Image } from "@/components/ui/img";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, m, useMotionValueEvent, useScroll } from "motion/react";
-import { useLenis } from "lenis/react";
-import { ArrowUpRight, ChevronDown, Mail, Menu, Phone, X } from "@/components/icons";
-import { Magnetic } from "@/components/fx/Magnetic";
-import { EASE_OUT } from "@/components/fx/Reveal";
-import { Button } from "@/components/ui/button";
-import { SERVICES, serviceHref } from "@/content/site";
+import { AnimatePresence, m } from "motion/react";
+import { ArrowRight, ChevronDown, Phone } from "@/components/icons";
+import { SERVICES, TRADITIONAL_CARE, serviceHref } from "@/content/site";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
 const NAV = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Our Services", href: "/services", mega: true },
-  { label: "Areas We Serve", href: "/area-of-service" },
-  { label: "Caregiver Jobs", href: "/careers" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "About us", href: "/about" },
+  { label: "Our services", href: "/services", dropdown: true },
+  { label: "Areas we serve", href: "/area-of-service" },
+  { label: "Caregiver jobs", href: "/careers" },
+  { label: "Contact us", href: "/contact" },
 ];
 
+const DROPDOWN_SERVICES = [...SERVICES, TRADITIONAL_CARE];
+
 const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+const navLinkClass = (active: boolean) =>
+  cn(
+    "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[0.875rem] font-semibold transition-colors xl:px-3.5",
+    active ? "bg-primary/[0.07] text-primary" : "text-foreground/80 hover:bg-primary/5 hover:text-primary",
+  );
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [hovered, setHovered] = useState<string | null>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const lenis = useLenis();
-  const { scrollY } = useScroll();
+  const [servicesOpen, setServicesOpen] = useState(false);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 24);
-    setHidden(y > 400 && y > prev && !megaOpen && !mobileOpen);
-  });
+  // Passive listener; React skips the re-render unless the boolean flips.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  // Close menus on navigation.
+  // Close the mobile menu on navigation.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset UI state when the route changes
-    setMegaOpen(false);
     setMobileOpen(false);
   }, [pathname]);
 
-  // Lock scrolling behind the mobile menu.
+  // Lock scrolling behind the mobile menu; Escape closes it.
   useEffect(() => {
-    if (mobileOpen) lenis?.stop();
-    else lenis?.start();
     document.documentElement.style.overflow = mobileOpen ? "hidden" : "";
-  }, [mobileOpen, lenis]);
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
-  const openMega = () => {
-    clearTimeout(closeTimer.current);
-    setMegaOpen(true);
-  };
-  const closeMega = () => {
-    closeTimer.current = setTimeout(() => setMegaOpen(false), 140);
-  };
-
-  const activeHref = NAV.find((n) => isActive(pathname, n.href))?.href;
-  const pillTarget = hovered ?? activeHref;
+  const closeMobile = () => setMobileOpen(false);
 
   return (
     <>
-      <m.header
-        className="fixed inset-x-0 top-0 z-50"
-        animate={{ y: hidden ? "-120%" : "0%" }}
-        transition={{ duration: 0.45, ease: EASE_OUT }}
-      >
-        <div className={cn("container transition-[padding] duration-500", scrolled ? "pt-3" : "pt-5")}>
-          <nav
-            className={cn(
-              "relative flex items-center justify-between gap-4 rounded-[2rem] py-1.5 pl-4 pr-2 transition-all duration-500",
-              scrolled || megaOpen ? "border border-white/80 bg-white/92 shadow-soft backdrop-blur-xl" : "border border-white/60 bg-white/55 backdrop-blur-md",
-            )}
-            onMouseLeave={closeMega}
-          >
-            <Logo preload imgClassName={scrolled ? "h-14 md:h-16" : "h-16 md:h-[5.5rem]"} />
+      <header className="fixed inset-x-0 top-0 z-50 w-full border-b border-border/70 bg-white/75 backdrop-blur-lg transition-all duration-300">
+        <div className={cn("mx-auto flex max-w-[1320px] items-center gap-4 px-4 transition-[height] duration-300 sm:px-6 lg:px-8", scrolled ? "h-16" : "h-[76px]")}>
+          <Logo preload imgClassName={cn("transition-[height] duration-300", scrolled ? "h-12" : "h-[60px]")} />
 
-            <ul className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setHovered(null)}>
-              {NAV.map((item) => (
-                <li key={item.href} onMouseEnter={() => (item.mega ? openMega() : closeMega())}>
+          {/* Desktop navigation */}
+          <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-0.5 lg:flex">
+            {NAV.map((item) =>
+              item.dropdown ? (
+                <div key={item.href} className="group relative">
                   <Link
                     href={item.href}
-                    onMouseEnter={() => setHovered(item.href)}
-                    onFocus={() => (item.mega ? openMega() : setMegaOpen(false))}
-                    aria-expanded={item.mega ? megaOpen : undefined}
-                    className={cn(
-                      "relative flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2.5 text-sm font-semibold transition-colors duration-300 xl:px-4",
-                      isActive(pathname, item.href) ? "text-primary" : "text-foreground/75 hover:text-foreground",
-                    )}
+                    aria-haspopup="true"
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={cn(navLinkClass(isActive(pathname, item.href)), "group-focus-within:bg-primary/[0.07] group-hover:bg-primary/[0.07]")}
                   >
-                    {pillTarget === item.href && (
-                      <m.span
-                        layoutId="nav-pill"
-                        className={cn("absolute inset-0 -z-10 rounded-full", isActive(pathname, item.href) ? "bg-primary/10" : "bg-foreground/5")}
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
-                    )}
                     {item.label}
-                    {item.mega && <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-300", megaOpen && "rotate-180")} />}
+                    <ChevronDown aria-hidden className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
                   </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex items-center gap-2">
-              <a
-                href={SITE.phoneHref}
-                aria-label={`Call ${SITE.phone}`}
-                className="hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-foreground/80 transition-colors hover:text-primary xl:flex"
-              >
-                <Phone className="h-4 w-4" />
-                {SITE.phone}
-              </a>
-              <Magnetic className="hidden sm:inline-block" strength={0.25}>
-                <Button asChild variant="hero" size="lg" className="h-11 rounded-full px-6">
-                  <Link href="/contact">
-                    Get Started
-                    <ArrowUpRight className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                  </Link>
-                </Button>
-              </Magnetic>
-              <button
-                onClick={() => setMobileOpen(true)}
-                className="grid h-11 w-11 place-items-center rounded-full bg-foreground text-background transition-transform hover:scale-105 lg:hidden"
-                aria-label="Open menu"
-              >
-                <Menu className="h-5 w-5" />
-              </button>
-            </div>
-
-            {/* Services mega menu */}
-            <AnimatePresence>
-              {megaOpen && (
-                <m.div
-                  initial={{ opacity: 0, y: 12, scale: 0.98, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: 8, scale: 0.98, filter: "blur(6px)" }}
-                  transition={{ duration: 0.35, ease: EASE_OUT }}
-                  onMouseEnter={openMega}
-                  onMouseLeave={closeMega}
-                  className="absolute left-0 right-0 top-[calc(100%+12px)] hidden overflow-hidden rounded-3xl glass p-3 lg:block"
-                >
-                  <div className="grid grid-cols-[1fr_1fr_1fr_17rem] gap-2">
-                    {SERVICES.map((s, i) => (
-                      <m.div key={s.slug} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, duration: 0.4, ease: EASE_OUT }}>
-                        <Link href={serviceHref(s.slug)} className="group flex items-start gap-3 rounded-2xl p-4 transition-colors hover:bg-white/80">
-                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:rotate-[-6deg]">
-                            <s.icon className="h-5 w-5" />
-                          </span>
-                          <span>
-                            <span className="flex items-center gap-1 font-semibold text-foreground">
+                  <div className="invisible absolute left-1/2 top-full w-[20rem] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <ul className="rounded-2xl border border-primary/10 bg-white p-2 shadow-[0_24px_60px_-20px_hsl(175_55%_25%/0.35)]">
+                      {DROPDOWN_SERVICES.map((s) => {
+                        const href = serviceHref(s.slug);
+                        const active = pathname === href;
+                        return (
+                          <li key={s.slug}>
+                            <Link
+                              href={href}
+                              // Drop focus so `focus-within` doesn't hold the menu open after navigating.
+                              onClick={(e) => e.currentTarget.blur()}
+                              aria-current={active ? "page" : undefined}
+                              className={cn(
+                                "flex items-center gap-3 rounded-xl px-2.5 py-2 text-[0.9rem] font-semibold transition-colors",
+                                active ? "bg-primary/[0.07] text-primary" : "text-foreground/80 hover:bg-primary/5 hover:text-primary",
+                              )}
+                            >
+                              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/[0.07] text-primary ring-1 ring-primary/15">
+                                <s.icon aria-hidden className="size-[1.05rem]" />
+                              </span>
                               {s.title}
-                              <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                            </span>
-                            <span className="mt-0.5 block text-xs text-muted-foreground">{s.short}</span>
-                          </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                      <li className="mt-1 border-t border-border/70 pt-1">
+                        <Link
+                          href="/services"
+                          onClick={(e) => e.currentTarget.blur()}
+                          className="flex items-center justify-between rounded-xl px-2.5 py-2 text-[0.85rem] font-bold text-primary transition-colors hover:bg-primary/5"
+                        >
+                          View all services
+                          <ArrowRight aria-hidden className="size-4" />
                         </Link>
-                      </m.div>
-                    ))}
-                    <Link href="/services" className="group relative row-span-2 col-start-4 row-start-1 overflow-hidden rounded-2xl">
-                      <Image src={SERVICES[2].image.src} alt="" sizes="272px" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                      <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
-                      <span className="absolute inset-x-0 bottom-0 p-5 text-ink-foreground">
-                        <span className="eyebrow text-accent">Explore</span>
-                        <span className="mt-1 flex items-center gap-1 text-lg font-bold">
-                          All services <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                      </span>
-                    </Link>
+                      </li>
+                    </ul>
                   </div>
-                </m.div>
-              )}
-            </AnimatePresence>
+                </div>
+              ) : (
+                <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={navLinkClass(isActive(pathname, item.href))}>
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
-        </div>
-      </m.header>
 
-      {/* Mobile menu */}
+          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
+            <a href={SITE.phoneHref} className="grid size-10 place-items-center rounded-full bg-primary/[0.07] text-primary transition-colors hover:bg-primary/15">
+              <Phone aria-hidden className="size-[1.05rem]" />
+              <span className="sr-only">Call {SITE.phone}</span>
+            </a>
+            <Link href="/contact" className="btn-primary hidden py-2.5 pl-2.5 pr-5 text-[0.9rem] sm:inline-flex">
+              <span className="grid size-7 place-items-center rounded-full bg-white/20">
+                <ArrowRight aria-hidden className="size-3.5" />
+              </span>
+              Get Started
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              className="rounded-full border border-border bg-white/50 p-2.5 text-foreground shadow-sm backdrop-blur-md transition hover:bg-white/80 lg:hidden"
+            >
+              <svg aria-hidden width={20} height={20} className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <span className="sr-only">Open menu</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile menu: a frosted drawer from the right */}
       <AnimatePresence>
         {mobileOpen && (
-          <m.div
-            className="fixed inset-0 z-[70] flex flex-col bg-ink-gradient text-ink-foreground lg:hidden"
-            initial={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
-            animate={{ clipPath: "circle(150% at calc(100% - 44px) 44px)" }}
-            exit={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-            data-lenis-prevent
-          >
-            <div className="container flex items-center justify-between pt-5">
-              <Logo tone="dark" alt="Carenest Home Care homepage" imgClassName="h-14" onClick={() => setMobileOpen(false)} />
-              <button onClick={() => setMobileOpen(false)} className="grid h-11 w-11 place-items-center rounded-full bg-white/10" aria-label="Close menu">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="container flex flex-1 flex-col overflow-y-auto pb-8 pt-10">
-              <ul className="space-y-1">
-                {NAV.map((item, i) => (
-                  <m.li key={item.href} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.06, duration: 0.6, ease: EASE_OUT }}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={cn("flex items-baseline gap-4 py-2 text-4xl font-bold tracking-tight", isActive(pathname, item.href) ? "text-accent" : "text-ink-foreground")}
-                    >
-                      <span className="text-xs font-semibold text-ink-foreground/40">0{i + 1}</span>
-                      {item.label}
-                    </Link>
-                  </m.li>
-                ))}
-              </ul>
-              <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-8 flex flex-wrap gap-2">
-                {SERVICES.map((s) => (
-                  <Link key={s.slug} href={serviceHref(s.slug)} onClick={() => setMobileOpen(false)} className="rounded-full glass-dark px-4 py-2 text-sm">
-                    {s.title}
-                  </Link>
-                ))}
-              </m.div>
-              <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="mt-auto space-y-3 pt-10">
-                <a href={SITE.phoneHref} className="flex items-center gap-3 text-lg font-semibold">
-                  <Phone className="h-5 w-5 text-accent" /> {SITE.phone}
-                </a>
-                <a href={SITE.emailHref} className="flex items-center gap-3 text-ink-foreground/80">
-                  <Mail className="h-5 w-5 text-accent" /> {SITE.email}
-                </a>
-                <Button asChild variant="accent" size="xl" className="mt-4 w-full rounded-full">
-                  <Link href="/contact" onClick={() => setMobileOpen(false)}>
-                    Get Started <ArrowUpRight />
-                  </Link>
-                </Button>
-              </m.div>
-            </div>
-          </m.div>
+          <div key="mobile-menu" className="fixed inset-0 z-[60] lg:hidden" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
+            <m.div
+              className="fixed inset-0 bg-ink/40 backdrop-blur-sm"
+              onClick={closeMobile}
+              aria-hidden
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            />
+            <m.div
+              className="fixed inset-y-0 right-0 w-full max-w-sm overflow-y-auto overscroll-contain border-l border-white/40 bg-white/80 px-6 py-6 shadow-2xl backdrop-blur-2xl sm:max-w-md"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.45, ease: EASE }}
+            >
+              <div className="flex items-center justify-between border-b border-foreground/10 pb-6">
+                <span className="text-lg font-black uppercase tracking-widest text-primary">Menu</span>
+                <button
+                  type="button"
+                  onClick={closeMobile}
+                  className="rounded-full border border-border bg-white/50 p-2 text-foreground backdrop-blur-md transition hover:border-primary hover:bg-primary hover:text-white"
+                >
+                  <span className="sr-only">Close menu</span>
+                  <svg aria-hidden width={20} height={20} className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div className="mt-6 flow-root">
+                <div className="space-y-1 py-2">
+                  {NAV.map((item) => {
+                    const active = isActive(pathname, item.href);
+                    const linkClass = cn(
+                      "rounded-xl px-4 py-3.5 text-lg font-bold transition hover:bg-white/60",
+                      active ? "bg-white/60 text-primary" : "text-foreground",
+                    );
+                    if (!item.dropdown) {
+                      return (
+                        <Link key={item.href} href={item.href} onClick={closeMobile} className={cn("block", linkClass)}>
+                          {item.label}
+                        </Link>
+                      );
+                    }
+                    return (
+                      <div key={item.href} className="flex flex-col">
+                        <div className="flex items-center justify-between">
+                          <Link href={item.href} onClick={closeMobile} className={cn("flex-grow", linkClass)}>
+                            {item.label}
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => setServicesOpen((o) => !o)}
+                            aria-expanded={servicesOpen}
+                            aria-controls="mobile-services"
+                            aria-label="Toggle services list"
+                            className="p-4 text-foreground transition hover:text-primary"
+                          >
+                            <ChevronDown aria-hidden className={cn("h-5 w-5 transition-transform duration-300", servicesOpen && "rotate-180")} />
+                          </button>
+                        </div>
+                        <div
+                          id="mobile-services"
+                          className={cn("overflow-hidden transition-all duration-300", servicesOpen ? "mb-4 mt-2 max-h-[500px] opacity-100" : "invisible max-h-0 opacity-0")}
+                        >
+                          <div className="ml-6 space-y-1.5 border-l-2 border-primary/20 pl-6">
+                            {DROPDOWN_SERVICES.map((s) => (
+                              <Link
+                                key={s.slug}
+                                href={serviceHref(s.slug)}
+                                onClick={closeMobile}
+                                className={cn(
+                                  "block rounded-xl px-4 py-2.5 text-base font-semibold transition-colors hover:bg-white/60 hover:text-primary",
+                                  pathname === serviceHref(s.slug) ? "text-primary" : "text-foreground/80",
+                                )}
+                              >
+                                {s.title}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-8 border-t border-foreground/10 pt-8">
+                  <a
+                    href={SITE.phoneHref}
+                    className="flex w-full items-center justify-center rounded-2xl border border-primary/30 bg-primary/90 px-4 py-4 text-lg font-black tracking-wide text-white shadow-lg backdrop-blur-md transition hover:-translate-y-1 hover:bg-primary"
+                  >
+                    Call: {SITE.phone}
+                  </a>
+                </div>
+              </div>
+            </m.div>
+          </div>
         )}
       </AnimatePresence>
     </>

@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
 
-/** Counts up from `from` to `value` the first time it scrolls into view. */
+/** Counts up from `from` to `value` each time it scrolls into view. */
 export function Counter({ value, from = 0, prefix = "", suffix = "", duration = 1.8, className }: { value: number; from?: number; prefix?: string; suffix?: string; duration?: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
+  const inView = useInView(ref, { margin: "0px 0px -15% 0px" });
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {

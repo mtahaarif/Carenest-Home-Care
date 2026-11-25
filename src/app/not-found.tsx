@@ -21,8 +21,8 @@ export default function NotFound() {
       <Aurora />
       <div className="relative text-center">
         <m.p
-          initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="text-[9rem] font-extrabold leading-none tracking-tighter text-gradient sm:text-[14rem]"
         >
@@ -30,7 +30,7 @@ export default function NotFound() {
         </m.p>
         <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }}>
           <h1 className="text-3xl font-bold text-foreground md:text-4xl">
-            Oops! Page <span className="accent-serif text-primary">not found</span>
+            Oops! Page <span className="accent-word text-primary">not found</span>
           </h1>
           <p className="mx-auto mt-4 max-w-md text-muted-foreground">The page you&apos;re looking for has moved or no longer exists. Let&apos;s get you back home.</p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">

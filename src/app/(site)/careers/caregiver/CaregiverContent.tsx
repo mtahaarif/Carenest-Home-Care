@@ -50,7 +50,7 @@ export function CaregiverContent() {
         title={[
           "Caregiver",
           <>
-            <span className="accent-serif text-gradient pr-2">position</span>
+            <span className="accent-word text-gradient">position</span>
           </>,
         ]}
         description={
@@ -94,7 +94,7 @@ export function CaregiverContent() {
             eyebrow="Perks & benefits"
             title={
               <>
-                Why work at <span className="accent-serif text-primary">Carenest?</span>
+                Why work at <span className="accent-word text-primary">Carenest?</span>
               </>
             }
           />
@@ -136,7 +136,7 @@ export function CaregiverContent() {
               items={RESPONSIBILITIES}
               title={
                 <>
-                  <span className="accent-serif text-primary">Responsibilities</span>
+                  <span className="accent-word text-primary">Responsibilities</span>
                 </>
               }
             />
@@ -145,13 +145,13 @@ export function CaregiverContent() {
               items={QUALIFICATIONS}
               title={
                 <>
-                  <span className="accent-serif text-accent">Qualifications</span>
+                  <span className="accent-word text-accent">Qualifications</span>
                 </>
               }
             />
           </div>
           <aside className="lg:sticky lg:top-32 lg:h-fit">
-            <Reveal direction="left">
+            <Reveal>
               <div className="relative overflow-hidden rounded-[2rem] bg-ink-gradient p-8 text-ink-foreground grain">
                 <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent text-accent-foreground">
                   <Briefcase className="h-7 w-7" />
@@ -180,7 +180,7 @@ export function CaregiverContent() {
             eyebrow="How to apply"
             title={
               <>
-                From application to <span className="accent-serif text-primary">first shift</span>
+                From application to <span className="accent-word text-primary">first shift</span>
               </>
             }
             description="Getting started is simple. Here is what you can expect when you apply for the caregiver position."
@@ -208,7 +208,7 @@ export function CaregiverContent() {
         eyebrow="Applicant FAQs"
         title={
           <>
-            Before you <span className="accent-serif text-primary">apply</span>
+            Before you <span className="accent-word text-primary">apply</span>
           </>
         }
         items={[CAREER_FAQS[0], CAREER_FAQS[1], CAREER_FAQS[4]]}
@@ -218,7 +218,7 @@ export function CaregiverContent() {
         eyebrow="Ready to make a difference?"
         title={
           <>
-            Join our team of <span className="accent-serif text-accent">dedicated</span> caregivers.
+            Join our team of <span className="accent-word text-accent">dedicated</span> caregivers.
           </>
         }
         description="Join our team of dedicated caregivers and start a rewarding career today."

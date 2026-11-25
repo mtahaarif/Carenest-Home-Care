@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { League_Spartan, Manrope } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { REVEAL_SCRIPT } from "@/components/fx/reveal-runtime";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -8,9 +8,9 @@ import { SITE, SITE_URL } from "@/lib/site";
 import { Providers } from "./providers";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
-// Accent serif is only used for short italic words — skip preloading so it never competes with the LCP image.
-const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-instrument", display: "swap", preload: false });
+// The site uses exactly two typefaces: Manrope for body copy and UI, League Spartan for headings.
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const leagueSpartan = League_Spartan({ subsets: ["latin"], variable: "--font-league-spartan", display: "swap" });
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f9f7f3",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // The inline reveal runtime adds `data-reveal-js` to <html> before hydration.
-    <html lang="en" className={`${jakarta.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${manrope.variable} ${leagueSpartan.variable}`} suppressHydrationWarning>
       <head>
         {/* Scroll-reveal runtime: must run before the body is parsed so revealed content never flashes. */}
         <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />

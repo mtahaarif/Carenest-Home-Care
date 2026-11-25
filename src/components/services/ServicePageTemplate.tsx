@@ -23,7 +23,7 @@ function Highlight({ text, word }: { text: string; word: string }) {
       {parts.map((part, i) => (
         <span key={i}>
           {part}
-          {i < parts.length - 1 && <span className="accent-serif text-primary">{word}</span>}
+          {i < parts.length - 1 && <span className="accent-word text-primary">{word}</span>}
         </span>
       ))}
     </>
@@ -57,7 +57,7 @@ export function ServicePageTemplate({ slug, data }: { slug: string; data: Servic
         title={[
           <>
             {before}
-            <span className="accent-serif text-gradient pr-2">{accentWord}</span>
+            <span className="accent-word text-gradient">{accentWord}</span>
             {after}
           </>,
         ]}
@@ -136,7 +136,7 @@ export function ServicePageTemplate({ slug, data }: { slug: string; data: Servic
           </div>
 
           <aside className="lg:sticky lg:top-32 lg:h-fit">
-            <Reveal direction="left" className="space-y-4">
+            <Reveal className="space-y-4">
               <div className="relative overflow-hidden rounded-[2rem] bg-ink-gradient p-7 text-ink-foreground grain">
                 <Hand className="h-8 w-8 text-accent" />
                 <p className="mt-4 text-2xl font-bold leading-tight">Talk to a care coordinator</p>
@@ -177,7 +177,7 @@ export function ServicePageTemplate({ slug, data }: { slug: string; data: Servic
             eyebrow="What's included"
             title={
               <>
-                Support services <span className="accent-serif text-primary">we provide</span>
+                Support services <span className="accent-word text-primary">we provide</span>
               </>
             }
             description="Comprehensive care tailored to your specific needs"
@@ -208,7 +208,7 @@ export function ServicePageTemplate({ slug, data }: { slug: string; data: Servic
             eyebrow="How does it work?"
             title={
               <>
-                Four steps to <span className="accent-serif text-primary">peace of mind</span>
+                Four steps to <span className="accent-word text-primary">peace of mind</span>
               </>
             }
           />
@@ -217,7 +217,7 @@ export function ServicePageTemplate({ slug, data }: { slug: string; data: Servic
             <m.div
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, margin: "-20% 0px" }}
+              viewport={{ margin: "-20% 0px" }}
               transition={{ duration: 1.6, ease: EASE_OUT }}
               className="absolute left-0 right-0 top-6 hidden h-px origin-left bg-gradient-to-r from-primary via-primary-light to-accent lg:block"
             />
@@ -246,7 +246,7 @@ export function ServicePageTemplate({ slug, data }: { slug: string; data: Servic
               eyebrow="Explore more care"
               title={
                 <>
-                  Other ways <span className="accent-serif text-primary">we help</span>
+                  Other ways <span className="accent-word text-primary">we help</span>
                 </>
               }
             />
@@ -266,7 +266,7 @@ export function ServicePageTemplate({ slug, data }: { slug: string; data: Servic
         eyebrow="Ready to get started?"
         title={
           <>
-            Let&apos;s talk about <span className="accent-serif text-accent">{title.toLowerCase()}</span> for your family.
+            Let&apos;s talk about <span className="accent-word text-accent">{title.toLowerCase()}</span> for your family.
           </>
         }
         description="Contact us today for a free consultation. We will work with you to create a care plan that fits your family's needs."

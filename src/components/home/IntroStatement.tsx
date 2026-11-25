@@ -8,10 +8,9 @@ import { IMAGES } from "@/lib/site";
 
 export function IntroStatement() {
   return (
-    <section className="relative overflow-hidden bg-secondary/60 py-24 md:py-36">
-      <div className="absolute inset-0 bg-dots opacity-60" aria-hidden />
+    <section className="relative overflow-hidden py-24 md:py-36">
       <div className="container relative grid items-center gap-14 lg:grid-cols-[0.75fr_1.25fr]">
-        <Reveal direction="right" className="relative mx-auto w-full max-w-sm">
+        <Reveal className="relative mx-auto w-full max-w-sm">
           <div className="absolute -inset-4 rotate-[-4deg] rounded-[2.5rem] bg-primary/15" />
           <ParallaxImage image={IMAGES.granddaughterGrandma} imgClassName="object-[30%_center]" sizes="(min-width: 1024px) 384px, 90vw" className="relative aspect-[3/4] rounded-[2.5rem] shadow-elevated" />
           <div className="absolute -bottom-8 -right-6 flex items-center gap-3 rounded-3xl glass p-3 pr-5">

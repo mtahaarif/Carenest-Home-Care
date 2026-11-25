@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 import { HomeHero } from "@/components/home/HomeHero";
+import { ServicesTicker } from "@/components/home/ServicesTicker";
 import { StatsBand } from "@/components/home/StatsBand";
 
 // Below-the-fold sections are code-split: still server-rendered (full HTML for crawlers),
@@ -29,6 +30,7 @@ export default function HomePage() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: "Carenest Homecare", url: SITE_URL }} />
       <HomeHero />
+      <ServicesTicker />
       <StatsBand />
       <ProblemsStack />
       <IntroStatement />
@@ -41,7 +43,7 @@ export default function HomePage() {
         eyebrow="Ready to talk?"
         title={
           <>
-            Free consultation. <span className="accent-serif text-accent">No pressure.</span> Just answers.
+            Free consultation. <span className="accent-word text-accent">No pressure.</span> Just answers.
           </>
         }
         description="Call or email anytime. We will answer your questions, walk you through your options, and make getting started simple."

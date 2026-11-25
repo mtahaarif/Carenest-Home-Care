@@ -39,7 +39,7 @@ export function CareShowcase() {
             eyebrow="Our services"
             title={
               <>
-                The care <span className="accent-serif text-primary">we offer</span>
+                The care <span className="accent-word text-primary">we offer</span>
               </>
             }
             description="From companion care to specialized memory support, we offer services that adapt to your family's unique needs."
@@ -53,7 +53,7 @@ export function CareShowcase() {
           </Reveal>
         </div>
 
-        <Reveal distance={40} blur={false} className="mt-14">
+        <Reveal className="mt-14">
           <div
             ref={ref}
             onMouseEnter={() => setInteracting(true)}
@@ -162,6 +162,6 @@ export function CareShowcase() {
 }
 
 const item = {
-  hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
-  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease: EASE_OUT } },
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT } },
 };

@@ -24,7 +24,7 @@ export function CareersContent() {
         title={[
           "Join our",
           <>
-            <span className="accent-serif text-gradient pr-2">team</span>
+            <span className="accent-word text-gradient">team</span>
           </>,
         ]}
         description={
@@ -78,7 +78,7 @@ export function CareersContent() {
             eyebrow="Current openings"
             title={
               <>
-                Find your <span className="accent-serif text-primary">place</span> with us
+                Find your <span className="accent-word text-primary">place</span> with us
               </>
             }
           />
@@ -125,7 +125,7 @@ export function CareersContent() {
                     <Heart className="h-6 w-6" />
                   </span>
                   <h3 className="text-2xl font-bold md:text-3xl">
-                    Why join <span className="accent-serif text-accent">Carenest?</span>
+                    Why join <span className="accent-word text-accent">Carenest?</span>
                   </h3>
                 </div>
                 <RevealGroup className="mt-8 grid gap-3 sm:grid-cols-2" stagger={0.05}>
@@ -165,7 +165,7 @@ export function CareersContent() {
         eyebrow="Careers FAQs"
         title={
           <>
-            Questions about <span className="accent-serif text-primary">caregiving jobs</span>
+            Questions about <span className="accent-word text-primary">caregiving jobs</span>
           </>
         }
         description="What to expect when you apply to join the Carenest team."
@@ -176,7 +176,7 @@ export function CareersContent() {
         eyebrow="Ready to make a difference?"
         title={
           <>
-            Start a <span className="accent-serif text-accent">rewarding</span> career today.
+            Start a <span className="accent-word text-accent">rewarding</span> career today.
           </>
         }
         description="Join our team of dedicated caregivers and start a rewarding career today."

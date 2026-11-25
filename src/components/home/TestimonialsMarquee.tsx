@@ -10,7 +10,7 @@ function TestimonialCard({ quote, name }: { quote: string; name: string }) {
     <GlowCard className="mx-3 flex h-full w-[22rem] shrink-0 flex-col rounded-[1.75rem] border border-foreground/5 bg-card p-7 shadow-card md:w-[26rem]">
       <div className="flex items-center justify-between">
         <span role="img" aria-label="Rated 5 out of 5" className="stars-5 text-accent" />
-        <span aria-hidden className="accent-serif h-8 text-6xl leading-none text-primary/20">
+        <span aria-hidden className="h-8 font-display text-6xl font-bold leading-none text-primary/20">
           &ldquo;
         </span>
       </div>
@@ -33,7 +33,7 @@ export function TestimonialsMarquee() {
           eyebrow="Testimonials"
           title={
             <>
-              What people are <span className="accent-serif text-primary">saying</span>
+              What people are <span className="accent-word text-primary">saying</span>
             </>
           }
           description="Real stories from our caregivers and families."

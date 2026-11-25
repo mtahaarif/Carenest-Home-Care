@@ -101,7 +101,7 @@ export function ContactContent() {
         title={[
           "Let's talk about",
           <>
-            <span className="accent-serif text-gradient pr-2">your care</span>
+            <span className="accent-word text-gradient">your care</span>
           </>,
         ]}
         description="Ready to learn more about our home care services? We're here to help."
@@ -128,7 +128,7 @@ export function ContactContent() {
           <div className="lg:sticky lg:top-32">
             <Reveal>
               <h2 className="text-3xl font-bold text-foreground md:text-4xl">
-                Get in <span className="accent-serif text-primary">touch</span>
+                Get in <span className="accent-word text-primary">touch</span>
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
@@ -287,7 +287,7 @@ export function ContactContent() {
         eyebrow="Before you reach out"
         title={
           <>
-            Common <span className="accent-serif text-primary">questions</span>
+            Common <span className="accent-word text-primary">questions</span>
           </>
         }
         description="Answers to the questions families ask most when they first contact us."

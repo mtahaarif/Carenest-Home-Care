@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { ArrowUpRight, CircleCheckBig, Phone } from "@/components/icons";
 import { Magnetic } from "@/components/fx/Magnetic";
-import { Marquee } from "@/components/fx/Marquee";
 import { BannerMedia, type BannerImage } from "@/components/sections/BannerMedia";
 import { HERO_DELAYS, HeroLines } from "@/components/sections/HeroLines";
 import { Button } from "@/components/ui/button";
-import { SERVICES } from "@/content/site";
 import type { SiteImage } from "@/lib/images";
 import { IMAGES, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -21,21 +19,6 @@ const SLIDES: BannerImage[] = [
   { image: noBlur(IMAGES.ctaBanner), position: "object-[center_22%]" },
   { image: noBlur(IMAGES.elderlyTablet), position: "object-[75%_center]" },
 ];
-
-function ServicePills() {
-  return (
-    <>
-      {SERVICES.map((s) => (
-        <span key={s.slug} className="flex items-center gap-2.5 rounded-full border border-foreground/10 bg-white/70 py-2 pl-2 pr-5 text-sm font-semibold text-foreground/80">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary">
-            <s.icon className="h-4 w-4" />
-          </span>
-          {s.title}
-        </span>
-      ))}
-    </>
-  );
-}
 
 /** Home banner. Entrance animations are CSS-only so the headline paints before hydration. */
 export function HomeHero() {
@@ -67,7 +50,7 @@ export function HomeHero() {
                   "Your loved one",
                   "deserves care that",
                   <>
-                    feels like <span className="accent-serif text-gradient pr-2">family</span>
+                    feels like <span className="accent-word text-gradient">family</span>
                   </>,
                 ]}
               />
@@ -109,13 +92,6 @@ export function HomeHero() {
             </ul>
           </div>
         </div>
-      </div>
-
-      {/* Decorative service ticker */}
-      <div className={cn("relative animate-rise border-y border-foreground/5 bg-white/50 py-5 backdrop-blur-sm", HERO_DELAYS[8])}>
-        <Marquee duration={38} trackClassName="gap-3 pr-3">
-          <ServicePills />
-        </Marquee>
       </div>
     </section>
   );

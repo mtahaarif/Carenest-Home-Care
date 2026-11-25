@@ -22,7 +22,7 @@ export function StepsTimeline() {
           eyebrow="How it works"
           title={
             <>
-              Our simple <span className="accent-serif text-primary">three-step</span> plan
+              Our simple <span className="accent-word text-primary">three-step</span> plan
             </>
           }
         />
@@ -36,19 +36,19 @@ export function StepsTimeline() {
               const right = i % 2 === 1;
               return (
                 <div key={step.title} className="relative grid items-center md:grid-cols-2 md:gap-20">
-                  <Reveal className="absolute left-6 top-8 z-10 -translate-x-1/2 md:left-1/2" blur={false} distance={0}>
+                  <Reveal className="absolute left-6 top-8 z-10 -translate-x-1/2 md:left-1/2">
                     <span className="grid h-12 w-12 place-items-center rounded-full border-4 border-background bg-brand-gradient text-sm font-bold text-white shadow-glow">
                       {i + 1}
                     </span>
                   </Reveal>
                   <div className={cn("hidden md:row-start-1 md:flex", right ? "md:col-start-1 md:justify-end" : "md:col-start-2 md:justify-start")}>
-                    <Reveal direction={right ? "right" : "left"} distance={60}>
+                    <Reveal>
                       <span className="block text-[10rem] font-extrabold leading-none tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--primary)/0.22)]">
                         0{i + 1}
                       </span>
                     </Reveal>
                   </div>
-                  <Reveal direction={right ? "left" : "right"} className={cn("pl-16 md:row-start-1 md:pl-0", right ? "md:col-start-2" : "md:col-start-1")}>
+                  <Reveal className={cn("pl-16 md:row-start-1 md:pl-0", right ? "md:col-start-2" : "md:col-start-1")}>
                     <GlowCard tilt className="rounded-[2rem] border border-foreground/5 bg-card p-8 shadow-card">
                       <div className="flex items-center gap-4">
                         <span className="grid h-14 w-14 place-items-center rounded-2xl bg-primary/10 text-primary">

@@ -54,7 +54,7 @@ export function ServicesContent() {
         title={[
           "Compassionate help",
           <>
-            when you <span className="accent-serif text-gradient pr-2">need it most</span>
+            when you <span className="accent-word text-gradient">need it most</span>
           </>,
         ]}
         description="Seniors, individuals with disabilities, and recovering patients can maintain their independence and dignity in the comfort of their own homes with the help of Carenest's expert home care services."
@@ -95,7 +95,7 @@ export function ServicesContent() {
             eyebrow="Why families call us"
             title={
               <>
-                Common reasons for <span className="accent-serif text-accent">home care</span>
+                Common reasons for <span className="accent-word text-accent">home care</span>
               </>
             }
           />
@@ -127,7 +127,7 @@ export function ServicesContent() {
             eyebrow="Our services"
             title={
               <>
-                Care that <span className="accent-serif text-primary">adapts</span> to you
+                Care that <span className="accent-word text-primary">adapts</span> to you
               </>
             }
             description="From companion care to specialized memory support, we offer services that adapt to your family's unique needs."
@@ -168,7 +168,7 @@ export function ServicesContent() {
             eyebrow="Our process"
             title={
               <>
-                The way we <span className="accent-serif text-primary">work</span>
+                The way we <span className="accent-word text-primary">work</span>
               </>
             }
             description="A clear, caring path from your first call to ongoing support."
@@ -204,7 +204,7 @@ export function ServicesContent() {
               eyebrow="FAQs"
               title={
                 <>
-                  Questions, <span className="accent-serif text-primary">answered</span>
+                  Questions, <span className="accent-word text-primary">answered</span>
                 </>
               }
               description="Find answers to commonly asked questions about our home care services."
@@ -247,7 +247,7 @@ export function ServicesContent() {
         eyebrow="Contact us"
         title={
           <>
-            Ready to learn more about our <span className="accent-serif text-accent">home care</span> services?
+            Ready to learn more about our <span className="accent-word text-accent">home care</span> services?
           </>
         }
         primary={{ label: "Get Started Today", href: "/contact" }}

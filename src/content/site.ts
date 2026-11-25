@@ -99,6 +99,18 @@ export const TRADITIONAL_CARE: ServiceSummary = {
 
 export const serviceHref = (slug: string) => `/services/${slug}`;
 
+/** Homepage ticker: the services we offer and the everyday help they include (see service-data). */
+export const TICKER_ITEMS = [
+  ...SERVICES.map((s) => s.title),
+  TRADITIONAL_CARE.title,
+  "Bathing & Dressing",
+  "Meal Preparation",
+  "Medication Reminders",
+  "Light Housekeeping",
+  "Companionship",
+  "Transportation & Errands",
+];
+
 /* ------------------------------------------------------------------ */
 /*  Home                                                               */
 /* ------------------------------------------------------------------ */

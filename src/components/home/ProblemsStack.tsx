@@ -35,7 +35,7 @@ export function ProblemsStack() {
       <div className="absolute -right-10 -top-10 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
       <HeartHandshake className="h-10 w-10 text-accent" />
       <h3 className="mt-6 max-w-lg text-3xl font-bold md:text-4xl">
-        Care built around <span className="accent-serif">your</span> family — not a template.
+        Care built around <span className="accent-word text-accent">your</span> family — not a template.
       </h3>
       <Button asChild variant="accent" size="lg" className="mt-8">
         <Link href="/contact">
@@ -59,7 +59,7 @@ export function ProblemsStack() {
             <h2 className="mt-4 text-5xl font-extrabold leading-[0.95] tracking-tight text-foreground md:text-7xl">
               Sound
               <br />
-              <span className="accent-serif text-primary">familiar?</span>
+              <span className="accent-word text-primary">familiar?</span>
             </h2>
           </Reveal>
           <Reveal delay={0.16}>

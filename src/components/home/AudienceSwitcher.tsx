@@ -17,7 +17,7 @@ const AUDIENCES = {
     kicker: "You stay in control",
     title: (
       <>
-        Great care starts with <span className="accent-serif text-accent">trust.</span>
+        Great care starts with <span className="accent-word text-accent">trust.</span>
       </>
     ),
     body: "We believe great care starts with trust, and trust starts with choice. That is why you are in control.",
@@ -31,7 +31,7 @@ const AUDIENCES = {
     kicker: "Already caring for someone?",
     title: (
       <>
-        Get <span className="accent-serif text-accent">paid</span> for it.
+        Get <span className="accent-word text-accent">paid</span> for it.
       </>
     ),
     body: "You are already doing the work, so let us help you get compensated. When you join Carenest, you get more than a job. You get a partner who supports you every step of the way.",
@@ -56,7 +56,7 @@ export function AudienceSwitcher() {
 
           <Reveal className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <h2 className="text-3xl font-bold md:text-5xl">
-              Built for <span className="accent-serif text-accent">everyone</span> in the circle of care
+              Built for <span className="accent-word text-accent">everyone</span> in the circle of care
             </h2>
             <div role="tablist" aria-label="Choose audience" className="flex shrink-0 rounded-full glass-dark p-1.5">
               {(Object.keys(AUDIENCES) as Audience[]).map((key) => (
@@ -134,6 +134,6 @@ export function AudienceSwitcher() {
 }
 
 const item = {
-  hidden: { opacity: 0, y: 18, filter: "blur(4px)" },
-  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease: EASE_OUT } },
+  hidden: { opacity: 0, y: 18 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT } },
 };

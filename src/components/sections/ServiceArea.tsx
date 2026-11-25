@@ -30,7 +30,7 @@ export function ServiceArea({ heading = true }: { heading?: boolean }) {
             eyebrow="Where we serve"
             title={
               <>
-                Care across <span className="accent-serif text-primary">Chicagoland</span>
+                Care across <span className="accent-word text-primary">Chicagoland</span>
               </>
             }
             description="Bringing compassionate, professional home care across Cook, Lake, and DuPage counties."
@@ -39,7 +39,6 @@ export function ServiceArea({ heading = true }: { heading?: boolean }) {
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-secondary/70 p-4 md:p-6">
-            <div className="absolute inset-0 bg-dots opacity-70" aria-hidden />
             <div className="relative flex items-center justify-between px-2 pt-2">
               <p className="font-semibold text-foreground">Serving northern Illinois</p>
               <span className="flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-semibold">
@@ -52,8 +51,8 @@ export function ServiceArea({ heading = true }: { heading?: boolean }) {
                 {activeCounty && (
                   <m.div
                     key={activeCounty.name}
-                    initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     className="pointer-events-none absolute bottom-3 left-3 rounded-2xl bg-ink px-4 py-3 text-ink-foreground shadow-lg"
                   >

@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Img as Image, srcSetOf } from "@/components/ui/img";
-import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "@/components/icons";
 import { useUserEngaged } from "@/hooks/use-user-engaged";
 import type { SiteImage } from "@/lib/images";
@@ -23,7 +23,7 @@ interface BannerMediaProps {
 }
 
 /**
- * Full-bleed banner background: slow Ken Burns zoom, scroll parallax, cross-fading slideshow
+ * Full-bleed banner background: slow Ken Burns zoom, CSS scroll parallax (`banner-parallax`), cross-fading slideshow
  * (when given several images) and a left-to-right wash so copy stays legible.
  */
 /** Banner height as a share of the viewport (keep in sync with the `h-banner` utility in globals.css). */
@@ -48,7 +48,6 @@ function bannerSizes(aspect: number) {
 }
 
 export function BannerMedia({ images, interval = 6500, controls = false, className }: BannerMediaProps) {
-  const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [hidden, setHidden] = useState(false);
@@ -57,9 +56,6 @@ export function BannerMedia({ images, interval = 6500, controls = false, classNa
   const paused = hidden || !engaged;
   const multi = images.length > 1;
   const sizesFor = (b: BannerImage) => bannerSizes(b.image.src.width / b.image.src.height);
-
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
 
   const go = useCallback((dir: 1 | -1) => setIndex((i) => (i + dir + images.length) % images.length), [images.length]);
 
@@ -88,8 +84,8 @@ export function BannerMedia({ images, interval = 6500, controls = false, classNa
   const current = images[index];
 
   return (
-    <div ref={ref} className={cn("absolute inset-0 -z-10 overflow-hidden", className)}>
-      <m.div style={{ y }} className="absolute inset-0">
+    <div className={cn("absolute inset-0 -z-10 overflow-hidden", className)}>
+      <div className="banner-parallax absolute inset-0">
         <AnimatePresence initial={false}>
           <m.div
             key={current.image.src.name}
@@ -113,7 +109,7 @@ export function BannerMedia({ images, interval = 6500, controls = false, classNa
             />
           </m.div>
         </AnimatePresence>
-      </m.div>
+      </div>
 
       {/* Legibility washes: vertical on mobile, from the left on desktop, and a fade into the page below. */}
       <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/80 to-background/70 lg:hidden" />

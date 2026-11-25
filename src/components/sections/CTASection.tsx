@@ -33,7 +33,7 @@ export function CTASection({
   return (
     <section className="py-20 md:py-28">
       <div className="container">
-        <Reveal blur={false} distance={40}>
+        <Reveal>
           <div className="relative isolate grid overflow-hidden rounded-[2.5rem] bg-ink-gradient text-ink-foreground grain lg:grid-cols-[1.25fr_1fr]">
             <Aurora variant="dark" />
             <div className="relative z-10 p-8 sm:p-12 lg:p-16">
