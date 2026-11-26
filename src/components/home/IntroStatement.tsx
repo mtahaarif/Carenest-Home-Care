@@ -1,5 +1,3 @@
-"use client";
-
 import { Img as Image } from "@/components/ui/img";
 import { Reveal } from "@/components/fx/Reveal";
 import { ParallaxImage } from "@/components/fx/Parallax";

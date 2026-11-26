@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Briefcase, Check, Clock } from "@/components/icons";
 import { GlowCard } from "@/components/fx/GlowCard";
@@ -72,7 +70,7 @@ export function CaregiverContent() {
           <>
             <Magnetic>
               <Button asChild variant="hero" size="lg">
-                <a href={SITE.applyUrl} target="_blank" rel="noopener noreferrer">
+                <a href={SITE.applyHref}>
                   Apply Now <ArrowUpRight />
                 </a>
               </Button>
@@ -160,7 +158,7 @@ export function CaregiverContent() {
                 <p className="mt-2 text-2xl font-bold leading-tight">Ready to make a difference?</p>
                 <p className="mt-2 text-sm text-ink-foreground/70">Full-time / Part-time</p>
                 <Button asChild variant="accent" className="mt-8 w-full">
-                  <a href={SITE.applyUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={SITE.applyHref}>
                     Apply Now <ArrowUpRight />
                   </a>
                 </Button>
@@ -222,7 +220,7 @@ export function CaregiverContent() {
           </>
         }
         description="Join our team of dedicated caregivers and start a rewarding career today."
-        primary={{ label: "Apply Now", href: SITE.applyUrl, external: true }}
+        primary={{ label: "Apply Now", href: SITE.applyHref }}
         secondary={{ label: "View All Jobs", href: "/careers" }}
         image={IMAGES.patientCare}
       />

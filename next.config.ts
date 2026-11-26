@@ -3,8 +3,8 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV !== "production";
 
 /**
- * Content-Security-Policy. Inline scripts/styles are required by Next.js hydration, JSON-LD
- * and the animation library's inline transforms; everything else is locked to known origins.
+ * Content-Security-Policy. Inline scripts/styles are required by Next.js hydration, JSON-LD,
+ * the reveal runtime and inline style props; everything else is locked to known origins.
  */
 const csp = [
   "default-src 'self'",
@@ -13,7 +13,8 @@ const csp = [
   "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
   "font-src 'self' data:",
   "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
-  "frame-src https://www.googletagmanager.com",
+  // Jotform: the contact and employment forms are embedded iframes (components/forms/JotformEmbed).
+  "frame-src https://www.googletagmanager.com https://form.jotform.com https://*.jotform.com",
   "frame-ancestors 'self'",
   "form-action 'self'",
   "base-uri 'self'",

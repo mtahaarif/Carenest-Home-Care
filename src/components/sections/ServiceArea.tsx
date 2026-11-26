@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, m } from "motion/react";
 import { ArrowUpRight, MapPin } from "@/components/icons";
 import { GlowCard } from "@/components/fx/GlowCard";
 import { Reveal, RevealGroup, RevealItem } from "@/components/fx/Reveal";
@@ -47,20 +46,12 @@ export function ServiceArea({ heading = true }: { heading?: boolean }) {
             </div>
             <div className="relative aspect-[4/3]">
               <IllinoisMap active={active} onHover={setActive} />
-              <AnimatePresence>
-                {activeCounty && (
-                  <m.div
-                    key={activeCounty.name}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    className="pointer-events-none absolute bottom-3 left-3 rounded-2xl bg-ink px-4 py-3 text-ink-foreground shadow-lg"
-                  >
-                    <p className="font-bold">{activeCounty.name}</p>
-                    <p className="text-xs text-ink-foreground/70">{activeCounty.blurb}</p>
-                  </m.div>
-                )}
-              </AnimatePresence>
+              {activeCounty && (
+                <div key={activeCounty.name} className="pointer-events-none absolute bottom-3 left-3 animate-rise rounded-2xl bg-ink px-4 py-3 text-ink-foreground shadow-lg">
+                  <p className="font-bold">{activeCounty.name}</p>
+                  <p className="text-xs text-ink-foreground/70">{activeCounty.blurb}</p>
+                </div>
+              )}
             </div>
           </Reveal>
 

@@ -1,12 +1,9 @@
-"use client";
-
 import Link from "next/link";
-import { m } from "motion/react";
 import { ArrowUpRight, Check, Hand, Phone, Sparkles } from "@/components/icons";
 import { DragCarousel } from "@/components/fx/DragCarousel";
 import { GlowCard } from "@/components/fx/GlowCard";
 import { Magnetic } from "@/components/fx/Magnetic";
-import { EASE_OUT, Reveal, RevealGroup, RevealItem } from "@/components/fx/Reveal";
+import { Reveal, RevealGroup, RevealItem } from "@/components/fx/Reveal";
 import { SectionHeading } from "@/components/fx/SectionHeading";
 import { ServiceRevealCard } from "@/components/services/ServiceRevealCard";
 import { CTASection } from "@/components/sections/CTASection";
@@ -214,12 +211,11 @@ export function ServicePageTemplate({ slug, data }: { slug: string; data: Servic
           />
           <div className="relative mt-16">
             <div className="absolute left-0 right-0 top-6 hidden h-px bg-foreground/10 lg:block" />
-            <m.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ margin: "-20% 0px" }}
-              transition={{ duration: 1.6, ease: EASE_OUT }}
-              className="absolute left-0 right-0 top-6 hidden h-px origin-left bg-gradient-to-r from-primary via-primary-light to-accent lg:block"
+            {/* Draws itself left to right each time it scrolls into view (`reveal-grow-x` in globals.css). */}
+            <div
+              data-reveal=""
+              suppressHydrationWarning
+              className="reveal-grow-x absolute left-0 right-0 top-6 hidden h-px origin-left bg-gradient-to-r from-primary via-primary-light to-accent lg:block"
             />
             <RevealGroup className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4" stagger={0.18}>
               {howItWorks.map((step, i) => (

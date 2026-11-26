@@ -12,10 +12,13 @@ interface LogoProps {
   onClick?: () => void;
   /** Alt text — it doubles as the link text, so describe the destination when the logo repeats. */
   alt?: string;
-  preload?: boolean;
+  /** Load straight away (above the fold) instead of lazily. Not preloaded: it must not compete with the hero image. */
+  eager?: boolean;
+  /** Rendered width, so the smallest adequate file is picked from `srcset`. */
+  sizes?: string;
 }
 
-export function Logo({ className, imgClassName, tone = "light", onClick, alt = IMAGES.logo.alt, preload = false }: LogoProps) {
+export function Logo({ className, imgClassName, tone = "light", onClick, alt = IMAGES.logo.alt, eager = false, sizes }: LogoProps) {
   return (
     <Link
       href="/"
@@ -28,8 +31,10 @@ export function Logo({ className, imgClassName, tone = "light", onClick, alt = I
         alt={alt}
         width={140}
         height={112}
-        preload={preload}
-        fetchPriority={preload ? "high" : "auto"}
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+        // Low priority also stops React 19 from auto-preloading it in <head>, where it would compete with the hero image.
+        fetchPriority="low"
         className={cn("h-14 w-auto transition-all duration-500 ease-out group-hover:scale-[1.04]", imgClassName)}
       />
     </Link>

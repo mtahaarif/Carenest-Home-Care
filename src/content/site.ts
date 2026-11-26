@@ -348,17 +348,6 @@ export const PERKS: { icon: LucideIcon; title: string; description: string }[] =
 ];
 
 /* ------------------------------------------------------------------ */
-/*  Contact                                                            */
-/* ------------------------------------------------------------------ */
-
-export const USER_TYPES = [
-  { value: "client-need-caregiver", label: "I am a client in need of a caregiver" },
-  { value: "caregiver-no-client", label: "I would like to be a caregiver, but do not have a client" },
-  { value: "have-client-need-agency", label: "I have a client and need an agency" },
-  { value: "something-else", label: "Something else" },
-];
-
-/* ------------------------------------------------------------------ */
 /*  Supporting FAQs (answers restate information found elsewhere on    */
 /*  the site — keep them in sync when policies change)                 */
 /* ------------------------------------------------------------------ */

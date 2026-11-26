@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Img as Image, srcSetOf } from "@/components/ui/img";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "@/components/icons";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { useUserEngaged } from "@/hooks/use-user-engaged";
 import type { SiteImage } from "@/lib/images";
 import { cn } from "@/lib/utils";
@@ -24,23 +24,24 @@ interface BannerMediaProps {
 
 /**
  * Full-bleed banner background: slow Ken Burns zoom, CSS scroll parallax (`banner-parallax`), cross-fading slideshow
- * (when given several images) and a left-to-right wash so copy stays legible.
+ * (when given several images) and a left-to-right wash so copy stays legible. All motion is CSS: the incoming slide
+ * fades in over the outgoing one, which is removed once the cross-fade has finished.
  */
 /** Banner height as a share of the viewport (keep in sync with the `h-banner` utility in globals.css). */
 const BANNER_VH = 80;
-/** Peak Ken Burns zoom (see the slide animation below). */
+/** Peak Ken Burns zoom (keep in sync with `@keyframes ken-burns` in globals.css). */
 const ZOOM = 1.06;
 
 /** Below this width the photo sits under the 70–90% opaque mobile wash (see the `lg:hidden` wash below). */
 const WASHED_MAX_WIDTH = 1023;
 /** Share of the drawn resolution requested under the wash: the softening is invisible beneath it. */
-const WASHED_SCALE = 0.5;
+const WASHED_SCALE = 0.3;
 
 /**
  * `sizes` for a cover-cropped banner photo: it is drawn at whichever is larger, the full viewport width
  * or the banner height × the photo's aspect ratio (tall phone banners crop landscape photos wide).
- * On phones and tablets the photo is mostly covered by the legibility wash, so half that resolution
- * looks identical and makes the LCP image roughly 3× lighter.
+ * On phones and tablets the photo shows through a 70–90% opaque legibility wash, so 30% of that resolution
+ * looks identical; it keeps the LCP image at ~30–70 KB even on 3× screens (instead of the 200 KB 1920w file).
  */
 function bannerSizes(aspect: number) {
   const size = (scale: number) => `max(${Math.ceil(100 * ZOOM * scale)}vw, ${Math.ceil(BANNER_VH * aspect * ZOOM * scale)}vh)`;
@@ -48,8 +49,8 @@ function bannerSizes(aspect: number) {
 }
 
 export function BannerMedia({ images, interval = 6500, controls = false, className }: BannerMediaProps) {
-  const reduceMotion = useReducedMotion();
-  const [index, setIndex] = useState(0);
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const [{ index, prev, moved }, setSlides] = useState<{ index: number; prev: number | null; moved: boolean }>({ index: 0, prev: null, moved: false });
   const [hidden, setHidden] = useState(false);
   const engaged = useUserEngaged();
   // Autoplay starts after the first interaction so the initial render settles fast.
@@ -57,7 +58,15 @@ export function BannerMedia({ images, interval = 6500, controls = false, classNa
   const multi = images.length > 1;
   const sizesFor = (b: BannerImage) => bannerSizes(b.image.src.width / b.image.src.height);
 
-  const go = useCallback((dir: 1 | -1) => setIndex((i) => (i + dir + images.length) % images.length), [images.length]);
+  const show = useCallback((to: (i: number) => number) => setSlides((s) => (to(s.index) === s.index ? s : { index: to(s.index), prev: s.index, moved: true })), []);
+  const go = useCallback((dir: 1 | -1) => show((i) => (i + dir + images.length) % images.length), [show, images.length]);
+
+  // Drop the outgoing slide once the incoming one has fully faded in over it.
+  useEffect(() => {
+    if (prev === null) return;
+    const t = setTimeout(() => setSlides((s) => ({ ...s, prev: null })), 1400);
+    return () => clearTimeout(t);
+  }, [prev]);
 
   useEffect(() => {
     if (!multi || paused || reduceMotion) return;
@@ -86,29 +95,35 @@ export function BannerMedia({ images, interval = 6500, controls = false, classNa
   return (
     <div className={cn("absolute inset-0 -z-10 overflow-hidden", className)}>
       <div className="banner-parallax absolute inset-0">
-        <AnimatePresence initial={false}>
-          <m.div
-            key={current.image.src.name}
-            // Gentle zoom: a stronger one stretches the photo past its native pixels and softens it.
-            initial={{ opacity: 0, scale: ZOOM }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ opacity: { duration: 1.4, ease: "easeInOut" }, scale: { duration: interval / 1000 + 2, ease: "linear" } }}
-            className="absolute inset-0"
-          >
-            {/* The first slide is the LCP element: preload it at high priority. */}
+        {prev !== null && (
+          <div key={images[prev].image.src.name} className="absolute inset-0">
             <Image
-              src={current.image.src}
-              alt={current.image.alt}
-              sizes={sizesFor(current)}
-              preload={index === 0}
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "auto"}
-              placeholder="blur"
-              className={cn("absolute inset-0 h-full w-full object-cover", current.position ?? "object-center")}
+              src={images[prev].image.src}
+              alt=""
+              sizes={sizesFor(images[prev])}
+              placeholder="empty"
+              className={cn("absolute inset-0 h-full w-full object-cover", images[prev].position ?? "object-center")}
             />
-          </m.div>
-        </AnimatePresence>
+          </div>
+        )}
+        <div
+          key={current.image.src.name}
+          // Every slide after the first fades in with a gentle zoom (a stronger one stretches the photo past its native pixels).
+          style={moved ? { animation: `fade-in 1.4s ease-in-out both, ken-burns ${interval / 1000 + 2}s linear both` } : undefined}
+          className="absolute inset-0"
+        >
+          {/* The first slide is the LCP element: preload it at high priority. */}
+          <Image
+            src={current.image.src}
+            alt={current.image.alt}
+            sizes={sizesFor(current)}
+            preload={!moved && index === 0}
+            loading={!moved && index === 0 ? "eager" : "lazy"}
+            fetchPriority={!moved && index === 0 ? "high" : "auto"}
+            placeholder="blur"
+            className={cn("absolute inset-0 h-full w-full object-cover", current.position ?? "object-center")}
+          />
+        </div>
       </div>
 
       {/* Legibility washes: vertical on mobile, from the left on desktop, and a fade into the page below. */}
@@ -128,16 +143,15 @@ export function BannerMedia({ images, interval = 6500, controls = false, classNa
                     role="tab"
                     aria-selected={i === index}
                     aria-label={`Show slide ${i + 1}`}
-                    onClick={() => setIndex(i)}
+                    onClick={() => show(() => i)}
                     className={cn("relative h-1.5 overflow-hidden rounded-full bg-foreground/15 transition-all duration-500", i === index ? "w-10" : "w-4 hover:bg-foreground/30")}
                   >
                     {i === index && (
-                      <m.span
+                      // scaleX (composited) rather than width, which would relayout every frame.
+                      <span
                         key={`${index}-${paused}`}
-                        className="absolute inset-y-0 left-0 rounded-full bg-primary"
-                        initial={{ width: reduceMotion || paused ? "100%" : "0%" }}
-                        animate={{ width: "100%" }}
-                        transition={{ duration: reduceMotion || paused ? 0 : interval / 1000, ease: "linear" }}
+                        className="absolute inset-0 origin-left rounded-full bg-primary"
+                        style={reduceMotion || paused ? undefined : { animation: `grow-x ${interval}ms linear both` }}
                       />
                     )}
                   </button>

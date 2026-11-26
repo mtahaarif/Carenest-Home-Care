@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Img as Image } from "@/components/ui/img";
 import Link from "next/link";
-import { AnimatePresence, m, useInView, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "@/components/icons";
-import { EASE_OUT, Reveal } from "@/components/fx/Reveal";
+import { Reveal } from "@/components/fx/Reveal";
 import { SectionHeading } from "@/components/fx/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { SERVICES, serviceHref } from "@/content/site";
+import { useInView } from "@/hooks/use-in-view";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 
 const AUTO_MS = 5000;
@@ -21,8 +22,8 @@ export function CareShowcase() {
   const [active, setActive] = useState(0);
   const [interacting, setInteracting] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: "-20% 0px" });
-  const reduceMotion = useReducedMotion();
+  const inView = useInView(ref, "-20% 0px");
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const autoplay = inView && !interacting && !reduceMotion;
 
   useEffect(() => {
@@ -88,12 +89,11 @@ export function CareShowcase() {
                   {/* Auto-advance progress */}
                   {open && (
                     <div className="absolute inset-x-6 top-5 h-[3px] overflow-hidden rounded-full bg-white/20">
-                      <m.div
+                      {/* scaleX (composited) rather than width, which would relayout every frame for 5 s. */}
+                      <div
                         key={`${active}-${autoplay}`}
-                        className="h-full rounded-full bg-accent"
-                        initial={{ width: autoplay ? "0%" : "100%" }}
-                        animate={{ width: "100%" }}
-                        transition={{ duration: autoplay ? AUTO_MS / 1000 : 0, ease: "linear" }}
+                        className="h-full origin-left rounded-full bg-accent"
+                        style={autoplay ? { animation: `grow-x ${AUTO_MS}ms linear both` } : undefined}
                       />
                     </div>
                   )}
@@ -115,42 +115,29 @@ export function CareShowcase() {
                   )}
 
                   {/* Expanded content */}
-                  <AnimatePresence>
-                    {open && (
-                      <m.div
-                        key={s.slug}
-                        initial="hidden"
-                        animate="visible"
-                        exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                        variants={{ visible: { transition: { staggerChildren: 0.07, delayChildren: 0.25 } } }}
-                        className="absolute inset-x-0 bottom-0 p-6 text-white md:p-10"
-                      >
-                        <m.div variants={item} className="flex items-center gap-3">
-                          <span className="grid h-12 w-12 place-items-center rounded-2xl glass-dark text-accent">
-                            <s.icon className="h-6 w-6" />
+                  {open && (
+                    <div key={s.slug} className="absolute inset-x-0 bottom-0 p-6 text-white md:p-10">
+                      <div className="flex animate-rise items-center gap-3 [animation-delay:250ms]">
+                        <span className="grid h-12 w-12 place-items-center rounded-2xl glass-dark text-accent">
+                          <s.icon className="h-6 w-6" />
+                        </span>
+                        <span className="eyebrow text-white/70">Service 0{i + 1}</span>
+                      </div>
+                      <h3 className="mt-5 animate-rise text-3xl font-bold leading-tight [animation-delay:320ms] md:text-5xl">{s.title}</h3>
+                      <p className="mt-3 max-w-md animate-rise text-base text-white/80 [animation-delay:390ms] md:text-lg">{s.description}</p>
+                      <div className="mt-7 animate-rise [animation-delay:460ms]">
+                        <Link
+                          href={serviceHref(s.slug)}
+                          className="group/link inline-flex items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-ink transition-colors hover:bg-accent"
+                        >
+                          Explore {s.title}
+                          <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover/link:rotate-45">
+                            <ArrowUpRight className="h-4 w-4" />
                           </span>
-                          <span className="eyebrow text-white/70">Service 0{i + 1}</span>
-                        </m.div>
-                        <m.h3 variants={item} className="mt-5 text-3xl font-bold leading-tight md:text-5xl">
-                          {s.title}
-                        </m.h3>
-                        <m.p variants={item} className="mt-3 max-w-md text-base text-white/80 md:text-lg">
-                          {s.description}
-                        </m.p>
-                        <m.div variants={item} className="mt-7">
-                          <Link
-                            href={serviceHref(s.slug)}
-                            className="group/link inline-flex items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-ink transition-colors hover:bg-accent"
-                          >
-                            Explore {s.title}
-                            <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover/link:rotate-45">
-                              <ArrowUpRight className="h-4 w-4" />
-                            </span>
-                          </Link>
-                        </m.div>
-                      </m.div>
-                    )}
-                  </AnimatePresence>
+                        </Link>
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -160,8 +147,3 @@ export function CareShowcase() {
     </section>
   );
 }
-
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT } },
-};

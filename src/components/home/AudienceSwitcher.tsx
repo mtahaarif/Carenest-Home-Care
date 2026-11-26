@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { Img as Image } from "@/components/ui/img";
 import Link from "next/link";
-import { AnimatePresence, m } from "motion/react";
 import { ArrowUpRight, Check } from "@/components/icons";
-import { EASE_OUT, Reveal } from "@/components/fx/Reveal";
+import { Reveal } from "@/components/fx/Reveal";
 import { Button } from "@/components/ui/button";
 import { CAREGIVER_BENEFITS, FAMILY_BENEFITS } from "@/content/site";
 import { IMAGES } from "@/lib/site";
@@ -58,82 +57,62 @@ export function AudienceSwitcher() {
             <h2 className="text-3xl font-bold md:text-5xl">
               Built for <span className="accent-word text-accent">everyone</span> in the circle of care
             </h2>
-            <div role="tablist" aria-label="Choose audience" className="flex shrink-0 rounded-full glass-dark p-1.5">
+            {/* Equal-width tabs, so one pill can slide between them with a CSS transform. */}
+            <div role="tablist" aria-label="Choose audience" className="relative grid shrink-0 grid-cols-2 rounded-full glass-dark p-1.5">
+              <span
+                aria-hidden
+                className={cn(
+                  "absolute inset-y-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-full bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  active === "caregivers" && "translate-x-full",
+                )}
+              />
               {(Object.keys(AUDIENCES) as Audience[]).map((key) => (
                 <button
                   key={key}
                   role="tab"
                   aria-selected={active === key}
                   onClick={() => setActive(key)}
-                  className={cn("relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors", active === key ? "text-ink" : "text-ink-foreground/70 hover:text-ink-foreground")}
+                  className={cn("relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-300", active === key ? "text-ink" : "text-ink-foreground/70 hover:text-ink-foreground")}
                 >
-                  {active === key && <m.span layoutId="audience-pill" className="absolute inset-0 rounded-full bg-accent" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
-                  <span className="relative">{AUDIENCES[key].tab}</span>
+                  {AUDIENCES[key].tab}
                 </button>
               ))}
             </div>
           </Reveal>
 
           <div className="relative mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <AnimatePresence mode="wait">
-              <m.div
-                key={`${active}-img`}
-                initial={{ opacity: 0, clipPath: "inset(0 0 0 100% round 2rem)" }}
-                animate={{ opacity: 1, clipPath: "inset(0 0 0 0% round 2rem)" }}
-                exit={{ opacity: 0, clipPath: "inset(0 100% 0 0 round 2rem)" }}
-                transition={{ duration: 0.7, ease: EASE_OUT }}
-                className="relative aspect-[4/3] overflow-hidden rounded-[2rem]"
-              >
-                <m.div initial={{ scale: 1.2 }} animate={{ scale: 1 }} transition={{ duration: 1.2, ease: EASE_OUT }} className="absolute inset-0">
-                  <Image src={a.image.src} alt="" sizes="(min-width: 1024px) 45vw, 90vw" className="h-full w-full object-cover" />
-                </m.div>
-              </m.div>
-            </AnimatePresence>
+            {/* Keyed by audience: switching re-mounts both columns, which replays their CSS entrances. */}
+            <div key={`${active}-img`} className="relative aspect-[4/3] animate-clip-in overflow-hidden rounded-[2rem]">
+              <div className="absolute inset-0 animate-settle">
+                <Image src={a.image.src} alt="" sizes="(min-width: 1024px) 45vw, 90vw" className="h-full w-full object-cover" />
+              </div>
+            </div>
 
-            <AnimatePresence mode="wait">
-              <m.div
-                key={`${active}-copy`}
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                variants={{ visible: { transition: { staggerChildren: 0.06 } }, exit: { opacity: 0, y: -10, transition: { duration: 0.25 } } }}
-              >
-                <m.p variants={item} className="eyebrow text-accent">
-                  {a.kicker}
-                </m.p>
-                <m.h3 variants={item} className="mt-4 text-4xl font-bold leading-tight md:text-5xl">
-                  {a.title}
-                </m.h3>
-                <m.p variants={item} className="mt-5 text-lg leading-relaxed text-ink-foreground/70">
-                  {a.body}
-                </m.p>
-                <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                  {a.items.map((it) => (
-                    <m.li key={it} variants={item} className="flex items-start gap-3 rounded-2xl glass-dark p-4 text-sm font-medium">
-                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
-                        <Check className="h-3.5 w-3.5" />
-                      </span>
-                      {it}
-                    </m.li>
-                  ))}
-                </ul>
-                <m.div variants={item} className="mt-9">
-                  <Button asChild variant="accent" size="xl">
-                    <Link href={a.cta.href}>
-                      {a.cta.label} <ArrowUpRight />
-                    </Link>
-                  </Button>
-                </m.div>
-              </m.div>
-            </AnimatePresence>
+            <div key={`${active}-copy`}>
+              <p className="eyebrow animate-rise text-accent">{a.kicker}</p>
+              <h3 className="mt-4 animate-rise text-4xl font-bold leading-tight [animation-delay:60ms] md:text-5xl">{a.title}</h3>
+              <p className="mt-5 animate-rise text-lg leading-relaxed text-ink-foreground/70 [animation-delay:120ms]">{a.body}</p>
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                {a.items.map((it, n) => (
+                  <li key={it} style={{ animationDelay: `${180 + n * 60}ms` }} className="flex animate-rise items-start gap-3 rounded-2xl glass-dark p-4 text-sm font-medium">
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
+                      <Check className="h-3.5 w-3.5" />
+                    </span>
+                    {it}
+                  </li>
+                ))}
+              </ul>
+              <div style={{ animationDelay: `${180 + a.items.length * 60}ms` }} className="mt-9 animate-rise">
+                <Button asChild variant="accent" size="xl">
+                  <Link href={a.cta.href}>
+                    {a.cta.label} <ArrowUpRight />
+                  </Link>
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
 }
-
-const item = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT } },
-};

@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useInView } from "motion/react";
-import { EASE_OUT, Reveal } from "@/components/fx/Reveal";
+import { Reveal } from "@/components/fx/Reveal";
 import { HIRING_STEPS } from "@/content/site";
+import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/lib/utils";
 
 function StepPanel({ index, onActive }: { index: number; onActive: (i: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
+  const inView = useInView(ref, "-45% 0px -45% 0px");
   const step = HIRING_STEPS[index];
 
   useEffect(() => {
@@ -60,18 +60,10 @@ export function HiringProcess() {
 
           <div className="mt-12 hidden items-end gap-8 lg:flex">
             <div className="relative h-[8.5rem] w-60 shrink-0 overflow-hidden">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <m.span
-                  key={active}
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  exit={{ y: "-100%", opacity: 0 }}
-                  transition={{ duration: 0.6, ease: EASE_OUT }}
-                  className="absolute inset-0 text-[9rem] font-extrabold leading-none tracking-tighter text-gradient"
-                >
-                  0{active + 1}
-                </m.span>
-              </AnimatePresence>
+              {/* Keyed: each step change re-mounts the number, replaying its slide-up entrance. */}
+              <span key={active} className="absolute inset-0 animate-slide-up-in text-[9rem] font-extrabold leading-none tracking-tighter text-gradient">
+                0{active + 1}
+              </span>
             </div>
             <ol className="space-y-3 pb-3">
               {HIRING_STEPS.map((s, i) => (

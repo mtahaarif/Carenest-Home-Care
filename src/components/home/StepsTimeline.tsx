@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { m, useScroll, useSpring } from "motion/react";
+import { useScrollVar } from "@/components/fx/scroll-var";
 import { GlowCard } from "@/components/fx/GlowCard";
 import { Reveal } from "@/components/fx/Reveal";
 import { SectionHeading } from "@/components/fx/SectionHeading";
@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 /** Vertical timeline whose spine draws itself as you scroll; steps alternate sides on desktop. */
 export function StepsTimeline() {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  // p = 0 when the timeline's top reaches 70% of the viewport, 1 when its bottom reaches 60%.
+  useScrollVar(ref, 0.7, 0.6);
 
   return (
     <section className="relative py-24 md:py-32">
@@ -29,7 +29,7 @@ export function StepsTimeline() {
 
         <div ref={ref} className="relative mx-auto mt-20 max-w-5xl">
           <div className="absolute bottom-0 left-6 top-0 w-px bg-foreground/10 md:left-1/2 md:-translate-x-1/2" />
-          <m.div style={{ scaleY }} className="absolute bottom-0 left-6 top-0 w-px origin-top bg-gradient-to-b from-primary via-primary-light to-accent md:left-1/2 md:-translate-x-1/2" />
+          <div style={{ transform: "scaleY(var(--p, 1))" }} className="absolute bottom-0 left-6 top-0 w-px origin-top transition-transform duration-150 ease-out bg-gradient-to-b from-primary via-primary-light to-accent md:left-1/2 md:-translate-x-1/2" />
 
           <div className="space-y-16 md:space-y-24">
             {STEPS.map((step, i) => {

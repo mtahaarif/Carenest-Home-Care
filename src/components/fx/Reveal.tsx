@@ -12,8 +12,6 @@ import type { ReactNode } from "react";
  * `suppressHydrationWarning` (it only covers the element's own attributes, not its children).
  */
 
-export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
-
 interface RevealProps {
   children: ReactNode;
   className?: string;

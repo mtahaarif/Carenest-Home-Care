@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, type ComponentProps, type PointerEvent } from "react";
-import { m, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface GlowCardProps extends ComponentProps<"div"> {
@@ -9,12 +8,12 @@ interface GlowCardProps extends ComponentProps<"div"> {
   tilt?: boolean;
 }
 
-/** Card with a pointer-tracked glowing border + soft inner spotlight (see `glow-card` utility). */
-export function GlowCard({ className, children, tilt = false, onPointerMove, onPointerLeave, ...props }: GlowCardProps) {
+/**
+ * Card with a pointer-tracked glowing border + soft inner spotlight (see `glow-card` utility).
+ * The pointer position and tilt are written as CSS variables; CSS does the rendering and easing.
+ */
+export function GlowCard({ className, children, tilt = false, onPointerMove, onPointerLeave, style, ...props }: GlowCardProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const rx = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
-  const ry = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
-  const transform = useMotionTemplate`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
 
   const handleMove = (e: PointerEvent<HTMLDivElement>) => {
     const el = ref.current;
@@ -25,37 +24,29 @@ export function GlowCard({ className, children, tilt = false, onPointerMove, onP
       el.style.setProperty("--mx", `${x}px`);
       el.style.setProperty("--my", `${y}px`);
       if (tilt) {
-        rx.set(((y - rect.height / 2) / rect.height) * -8);
-        ry.set(((x - rect.width / 2) / rect.width) * 8);
+        el.style.setProperty("--rx", `${((y - rect.height / 2) / rect.height) * -8}deg`);
+        el.style.setProperty("--ry", `${((x - rect.width / 2) / rect.width) * 8}deg`);
       }
     }
     onPointerMove?.(e);
   };
 
   const handleLeave = (e: PointerEvent<HTMLDivElement>) => {
-    rx.set(0);
-    ry.set(0);
+    ref.current?.style.removeProperty("--rx");
+    ref.current?.style.removeProperty("--ry");
     onPointerLeave?.(e);
   };
 
-  if (!tilt) {
-    return (
-      <div ref={ref} onPointerMove={handleMove} onPointerLeave={handleLeave} className={cn("glow-card", className)} {...props}>
-        {children}
-      </div>
-    );
-  }
-
   return (
-    <m.div
+    <div
       ref={ref}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      style={{ transform }}
-      className={cn("glow-card", className)}
-      {...(props as ComponentProps<typeof m.div>)}
+      style={tilt ? { transform: "perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))", ...style } : style}
+      className={cn("glow-card", tilt && "transition-transform duration-300 ease-out", className)}
+      {...props}
     >
       {children}
-    </m.div>
+    </div>
   );
 }

@@ -1,5 +1,3 @@
-"use client";
-
 import { Counter } from "@/components/fx/Counter";
 import { RevealGroup, RevealItem } from "@/components/fx/Reveal";
 import { STATS } from "@/content/site";

@@ -1,5 +1,3 @@
-"use client";
-
 import { GlowCard } from "@/components/fx/GlowCard";
 import { Marquee } from "@/components/fx/Marquee";
 import { SectionHeading } from "@/components/fx/SectionHeading";

@@ -26,7 +26,7 @@ export function Footer() {
         <div className="col-span-2 lg:col-span-1">
           <div className="flex items-center gap-4 lg:block">
             <div className="inline-flex shrink-0 rounded-2xl bg-white p-2 shadow-sm ring-1 ring-primary/10 lg:p-2.5">
-              <Logo alt="Back to the Carenest Home Care homepage" imgClassName="h-14 lg:h-20" />
+              <Logo alt="Back to the Carenest Home Care homepage" sizes="100px" imgClassName="h-14 lg:h-20" />
             </div>
             <p className="font-display text-lg font-bold leading-tight text-primary lg:mt-5">Carenest Home Care</p>
           </div>

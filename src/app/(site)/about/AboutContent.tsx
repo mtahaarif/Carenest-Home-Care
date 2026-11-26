@@ -1,5 +1,3 @@
-"use client";
-
 import { Img as Image } from "@/components/ui/img";
 import Link from "next/link";
 import { ArrowUpRight, BadgeCheck } from "@/components/icons";

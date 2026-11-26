@@ -142,10 +142,8 @@ export function IllinoisMap({ active, onHover, className }: IllinoisMapProps) {
 
       {/* Chicago marker */}
       <g transform={`translate(${cx}, ${cy})`} className="pointer-events-none">
-        <circle r={10} fill="hsl(38 72% 52%)" opacity={0.35}>
-          <animate attributeName="r" values="8;22;8" dur="2.4s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0.45;0;0.45" dur="2.4s" repeatCount="indefinite" />
-        </circle>
+        {/* Pulse via a composited CSS transform (SMIL <animate> on `r` relaid out the page every frame). */}
+        <circle r={22} fill="hsl(38 72% 52%)" className="animate-map-pulse" />
         <circle r={7} fill="hsl(38 72% 52%)" stroke="white" strokeWidth={2.5} />
         <text x={12} y={-12} className="fill-[hsl(190_40%_11%)] text-[14px] font-bold">
           Chicago

@@ -93,12 +93,34 @@
   --animate-float: float 6s ease-in-out infinite;
   --animate-spin-slow: spin 18s linear infinite;
   --animate-shine: shine 3.5s ease-in-out infinite;
+  --animate-map-pulse: map-pulse 2.4s ease-in-out infinite;
   /* CSS-only entrance animations for above-the-fold content: they run on first paint, before hydration. */
   --animate-rise: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-mask-up: mask-up 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-grow-x: grow-x 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-pop: pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Entrance animations for content swapped in by interactive sections (keyed re-mounts). */
+  --animate-clip-in: clip-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-settle: settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-up-in: slide-up-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.4s ease-out both;
 
+  @keyframes clip-in {
+    from { opacity: 0; clip-path: inset(0 0 0 100% round 2rem); }
+    to { opacity: 1; clip-path: inset(0 0 0 0% round 2rem); }
+  }
+  @keyframes settle {
+    from { transform: scale(1.2); }
+  }
+  @keyframes slide-up-in {
+    from { opacity: 0; transform: translateY(100%); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes ken-burns {
+    from { transform: scale(1.06); }
+  }
   @keyframes rise {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: none; }
@@ -136,6 +158,10 @@
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
+  }
+  @keyframes map-pulse {
+    0%, 100% { transform: scale(0.36); opacity: 0.45; }
+    50% { transform: scale(1); opacity: 0; }
   }
   @keyframes shine {
     0% { transform: translateX(-150%) skewX(-20deg); }
@@ -208,6 +234,14 @@
 /* `backwards` holds the start frame during the stagger delay; afterwards the element's own styles apply again. */
 [data-reveal-js] :is([data-reveal], [data-reveal-item], [data-reveal-section])[data-revealed] {
   animation: reveal-fade var(--reveal-duration, 0.9s) ease-in-out backwards;
+}
+/* A line that draws itself (left to right) instead of fading. */
+[data-reveal-js] .reveal-grow-x[data-reveal]:not([data-revealed]) {
+  opacity: 1;
+  transform: scaleX(0);
+}
+[data-reveal-js] .reveal-grow-x[data-revealed] {
+  animation: grow-x 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 /* Sections already on screen when they are first seen (initial load, page change) appear without a fade. */
 [data-reveal-js] [data-reveal-section][data-reveal-instant] {
@@ -463,8 +497,13 @@
   }
 }
 
+.animate-map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 /* Ambient, never-ending animations wait for the visitor's first interaction (see use-user-engaged). */
-html:not([data-engaged]) :is(.animate-marquee, .animate-marquee-reverse, .animate-aurora, .animate-float, .animate-ping) {
+html:not([data-engaged]) :is(.animate-marquee, .animate-marquee-reverse, .animate-aurora, .animate-float, .animate-ping, .animate-map-pulse) {
   animation-play-state: paused;
 }
 

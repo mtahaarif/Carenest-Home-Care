@@ -1,8 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight, Briefcase, Check, Heart, UserCheck } from "@/components/icons";
 import { HiringProcess } from "@/components/careers/HiringProcess";
+import { JotformEmbed } from "@/components/forms/JotformEmbed";
 import { GlowCard } from "@/components/fx/GlowCard";
 import { Magnetic } from "@/components/fx/Magnetic";
 import { Marquee } from "@/components/fx/Marquee";
@@ -52,7 +51,7 @@ export function CareersContent() {
               </Button>
             </Magnetic>
             <Button asChild variant="outline" size="lg">
-              <a href={SITE.applyUrl} target="_blank" rel="noopener noreferrer">
+              <a href={SITE.applyHref}>
                 Apply Now
               </a>
             </Button>
@@ -161,6 +160,24 @@ export function CareersContent() {
         </div>
       </section>
 
+      <section id="apply" className="scroll-mt-28 py-24 md:py-32">
+        <div className="container">
+          <SectionHeading
+            align="center"
+            eyebrow="Apply now"
+            title={
+              <>
+                Application for <span className="accent-word text-primary">employment</span>
+              </>
+            }
+            description="Tell us about yourself and your experience. Our hiring team reviews every application and will be in touch about next steps."
+          />
+          <Reveal className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-[2.5rem] border border-foreground/5 bg-card p-2 shadow-elevated sm:p-4">
+            <JotformEmbed formId={SITE.jotform.careers} title="Carenest application for employment" minHeight={1400} />
+          </Reveal>
+        </div>
+      </section>
+
       <FaqSection
         eyebrow="Careers FAQs"
         title={
@@ -181,7 +198,7 @@ export function CareersContent() {
         }
         description="Join our team of dedicated caregivers and start a rewarding career today."
         primary={{ label: "View Caregiver Position", href: "/careers/caregiver" }}
-        secondary={{ label: "Apply Now", href: SITE.applyUrl }}
+        secondary={{ label: "Apply Now", href: SITE.applyHref }}
         image={IMAGES.teaConversation}
       />
     </>

@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { m } from "motion/react";
 import { ArrowLeft, Phone } from "@/components/icons";
 import { Aurora } from "@/components/fx/Aurora";
 import { Button } from "@/components/ui/button";
@@ -20,15 +19,8 @@ export default function NotFound() {
     <div className="relative grid min-h-screen place-items-center overflow-hidden bg-background px-5">
       <Aurora />
       <div className="relative text-center">
-        <m.p
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[9rem] font-extrabold leading-none tracking-tighter text-gradient sm:text-[14rem]"
-        >
-          404
-        </m.p>
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }}>
+        <p className="animate-rise text-[9rem] font-extrabold leading-none tracking-tighter text-gradient sm:text-[14rem]">404</p>
+        <div className="animate-rise [animation-delay:300ms]">
           <h1 className="text-3xl font-bold text-foreground md:text-4xl">
             Oops! Page <span className="accent-word text-primary">not found</span>
           </h1>
@@ -45,7 +37,7 @@ export default function NotFound() {
               </a>
             </Button>
           </div>
-        </m.div>
+        </div>
       </div>
     </div>
   );

@@ -19,7 +19,10 @@ export const SITE = {
   region: "IL",
   postalCode: "60646",
   instagram: "https://www.instagram.com/carenesthomecare?igsh=dHQyYWs5b2s3ODdo&utm_source=qr",
-  applyUrl: "https://carenesthc.caresmartz360.com/v2/caregiver-applicant-form",
+  /** Caregiver applications go to the employment form embedded on /careers. */
+  applyHref: "/careers#apply",
+  /** Public Jotform form IDs (form.jotform.com/<id>). Never put the editor `/build/…?iak=` links in the site. */
+  jotform: { contact: "263286849594477", careers: "263285850161054" },
 } as const;
 
 export { IMAGES, type SiteImage } from "./images";
