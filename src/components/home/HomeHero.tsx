@@ -24,7 +24,7 @@ const SLIDES: BannerImage[] = [
 export function HomeHero() {
   return (
     <section className="relative">
-      {/* 60% of the window height; content condenses on shorter screens (see PageHero). */}
+      {/* 80% of the window height + 100px (`h-banner`); content condenses on shorter screens (see PageHero). */}
       <div data-banner className="relative isolate flex h-banner flex-col justify-center overflow-hidden pb-6 pt-[6.25rem] md:pb-10 md:pt-[8rem]">
         <BannerMedia images={SLIDES} controls interval={6000} />
 

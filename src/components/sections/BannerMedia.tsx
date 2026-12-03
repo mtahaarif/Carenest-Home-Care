@@ -27,8 +27,9 @@ interface BannerMediaProps {
  * (when given several images) and a left-to-right wash so copy stays legible. All motion is CSS: the incoming slide
  * fades in over the outgoing one, which is removed once the cross-fade has finished.
  */
-/** Banner height as a share of the viewport (keep in sync with the `h-banner` utility in globals.css). */
+/** Banner height: BANNER_VH% of the viewport + BANNER_EXTRA_PX (keep in sync with the `h-banner` utility in globals.css). */
 const BANNER_VH = 80;
+const BANNER_EXTRA_PX = 100;
 /** Peak Ken Burns zoom (keep in sync with `@keyframes ken-burns` in globals.css). */
 const ZOOM = 1.06;
 
@@ -44,7 +45,10 @@ const WASHED_SCALE = 0.3;
  * looks identical; it keeps the LCP image at ~30–70 KB even on 3× screens (instead of the 200 KB 1920w file).
  */
 function bannerSizes(aspect: number) {
-  const size = (scale: number) => `max(${Math.ceil(100 * ZOOM * scale)}vw, ${Math.ceil(BANNER_VH * aspect * ZOOM * scale)}vh)`;
+  const size = (scale: number) => {
+    const k = aspect * ZOOM * scale;
+    return `max(${Math.ceil(100 * ZOOM * scale)}vw, calc(${Math.ceil(BANNER_VH * k)}vh + ${Math.ceil(BANNER_EXTRA_PX * k)}px))`;
+  };
   return `(max-width: ${WASHED_MAX_WIDTH}px) ${size(WASHED_SCALE)}, ${size(1)}`;
 }
 

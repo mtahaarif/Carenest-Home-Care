@@ -308,13 +308,13 @@
 }
 
 /*
- * Hero banners never take more than 80% of the window height at the top of the page.
- * `svh` is the smallest viewport height (mobile address bar visible), so 80svh is ≤ 80% in every state.
- * Keep BANNER_VH in components/sections/BannerMedia.tsx in sync.
+ * Hero banners are 80% of the window height plus 100px.
+ * `svh` is the smallest viewport height (mobile address bar visible), so the banner never grows as the bar hides.
+ * Keep BANNER_VH and BANNER_EXTRA_PX in components/sections/BannerMedia.tsx in sync.
  */
 @utility h-banner {
-  height: 80vh;
-  height: 80svh;
+  height: calc(80vh + 70px);
+  height: calc(80svh + 70px);
 }
 
 /* Hero headline: scales with both width (phones) and height (short laptops) so it always fits the banner. */

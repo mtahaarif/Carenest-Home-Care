@@ -29,7 +29,7 @@ interface PageHeroProps {
  * Full-bleed photo banner used at the top of every inner page. Entrance animations are pure CSS
  * so the banner paints on first load without waiting for JavaScript (better LCP / Speed Index).
  *
- * The banner is always 60% of the window height (`h-banner`). The top padding clears the fixed
+ * The banner is always 80% of the window height + 100px (`h-banner`). The top padding clears the fixed
  * header; the headline scales with the window (`text-hero`), and secondary items condense or hide
  * on shorter screens so the content always fits.
  */
